@@ -21,6 +21,7 @@ import profile from './profile.json'
 import { Globe } from './Globe'
 import { Portrait } from './Portrait'
 import './styles.css'
+import { About } from './About'
 
 const ids = ['home', 'about', 'experience', 'projects', 'education', 'contact']
 const copy = {
@@ -116,7 +117,18 @@ function App() {
   }, [language])
   useEffect(() => {
     const sections = ids.map((id) => document.getElementById(id)!)
+    const home = sections[0]
+    let lastOffset = -1
     function track() {
+      // Leave tall heroes fully scrollable before About starts covering them.
+      const height = window.innerHeight
+      const visibleAbout = height - home.getBoundingClientRect().bottom
+      const offset = Math.max(0, Math.min(window.scrollY, visibleAbout, height))
+      if (offset !== lastOffset) {
+        home.style.setProperty('--hero-offset', offset * 0.62 + 'px')
+        home.style.setProperty('--hero-opacity', String(1 - 0.68 * offset / height))
+        lastOffset = offset
+      }
       const bottom =
         window.scrollY + window.innerHeight >=
         document.documentElement.scrollHeight - 2
@@ -239,51 +251,48 @@ function App() {
       </header>
       <main>
         <section id="home">
-          <Globe paused={stopped} />
-          <div className="wrap hero">
-            <motion.div
-              className="intro"
-              initial={reduced ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <div className="eyebrow">{t.hello}</div>
-              <h1>
-                {profile.name}
-                <span>.</span>
-              </h1>
-              <div className="role">{profile.role}</div>
-              <p>{profile.intro[language]}</p>
-              <div className="buttons">
-                <a className="btn primary" href="#projects">
-                  {t.projects}
-                  <ArrowDown size={18} />
-                </a>
-                {cv}
-              </div>
-            </motion.div>
-            <Portrait />
-            <div className="hero-base">
-              <a href="#about" className="explore">
-                <span />
-                {t.more}
-              </a>
-              <button
-                className="play"
-                aria-label={stopped ? t.play : t.pause}
-                onClick={() => setPaused(!stopped)}
+          <div className="hero-scene">
+            <Globe paused={stopped} />
+            <div className="wrap hero">
+              <motion.div
+                className="intro"
+                initial={reduced ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
               >
-                {stopped ? <Play size={15} /> : <Pause size={15} />}
-              </button>
+                <div className="eyebrow">{t.hello}</div>
+                <h1>
+                  {profile.name}
+                  <span>.</span>
+                </h1>
+                <div className="role">{profile.role}</div>
+                <p>{profile.intro[language]}</p>
+                <div className="buttons">
+                  <a className="btn primary" href="#projects">
+                    {t.projects}
+                    <ArrowDown size={18} />
+                  </a>
+                  {cv}
+                </div>
+              </motion.div>
+              <Portrait />
+              <div className="hero-base">
+                <a href="#about" className="explore">
+                  <span />
+                  {t.more}
+                </a>
+                <button
+                  className="play"
+                  aria-label={stopped ? t.play : t.pause}
+                  onClick={() => setPaused(!stopped)}
+                >
+                  {stopped ? <Play size={15} /> : <Pause size={15} />}
+                </button>
+              </div>
             </div>
           </div>
         </section>
-        <section id="about">
-          <div className="wrap split">
-            <h2>{t.about}</h2>
-            <p>{profile.bio[language]}</p>
-          </div>
-        </section>
+        <About language={language} title={t.about} paused={stopped} />
         <Timeline section="experience" language={language} />
         <section id="projects">
           <div className="wrap">

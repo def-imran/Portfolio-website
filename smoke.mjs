@@ -29,16 +29,36 @@ try {
       await intro.waitFor({ state: 'visible', timeout: 2000 })
       if (width === 1440 || width === 390) {
         await page.waitForTimeout(2410)
-        await page.screenshot({ path: '.test-output/terminal' + width + '.png' })
+        await page.screenshot({
+          path: '.test-output/terminal' + width + '.png',
+        })
         await page.waitForTimeout(1780)
         await page.screenshot({ path: '.test-output/network' + width + '.png' })
       }
       await intro.waitFor({ state: 'detached', timeout: 7500 })
     }
-    await page.waitForFunction(() =>
-      document.querySelector('.buttons').getAnimations().length === 0,
+    await page.waitForFunction(
+      () => document.querySelector('.buttons').getAnimations().length === 0,
     )
     await page.screenshot({ path: '.test-output/hero' + width + '.png' })
+    // The panel travels faster than the hero, unless reduced motion is enabled.
+    await page.evaluate(() => {
+      const about = document.querySelector('#about')
+      window.scrollBy({
+        top: about.getBoundingClientRect().top - innerHeight * 0.55,
+        behavior: 'instant',
+      })
+    })
+    await page.waitForTimeout(100)
+    const overlap = await page.evaluate(() => {
+      const hero = document.querySelector('.hero-scene').getBoundingClientRect()
+      const about = document.querySelector('#about').getBoundingClientRect()
+      return hero.bottom - about.top
+    })
+    assert(width === 320 ? Math.abs(overlap) < 1 : overlap > 40)
+    await page.screenshot({ path: '.test-output/about' + width + '.png' })
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+    await page.waitForFunction(() => window.scrollY === 0)
     for (const lang of ['en', 'nl']) {
       await page.click('.language')
       await page.click('.options [lang=' + lang + ']')
@@ -56,6 +76,24 @@ try {
       assert.equal(await download.failure(), null)
     }
     await page.click('.play')
+    await page
+      .locator('#about')
+      .evaluate((el) => el.scrollIntoView({ behavior: 'instant' }))
+    const topics = page.locator('.topics button')
+    assert.equal(await topics.count(), 3)
+    for (let i = 0; i < 3; i++) {
+      await topics.nth(i).click()
+      assert.equal(await topics.nth(i).getAttribute('aria-pressed'), 'true')
+      assert.equal(
+        await page.locator('.plate').nth(i).getAttribute('data-active'),
+        'true',
+      )
+    }
+    await page.mouse.move(0, 0)
+    await page.waitForTimeout(500)
+    await page
+      .locator('#about')
+      .screenshot({ path: '.test-output/profile' + width + '.png' })
     if (width < 940) await page.click('.hamburger')
     await page.click('nav [href="#projects"]')
     await page.waitForTimeout(1250)

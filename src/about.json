@@ -1,0 +1,46 @@
+{
+  "introduction": {
+    "nl": "Ik ben Imran El Ouafi, DevOps Engineer uit Amsterdam. Ik studeer HBO-ICT aan de Hogeschool van Amsterdam.",
+    "en": "I’m Imran El Ouafi, a DevOps Engineer from Amsterdam. I study HBO-ICT at the Amsterdam University of Applied Sciences."
+  },
+  "experience": {
+    "nl": "Als een applicatie bij drukte ineens traag wordt, wil ik weten waar die extra seconden blijven. Ik ben nieuwsgierig en zoek graag door tot ik begrijp wat er gebeurt. Tijdens mijn deeltijdstage als DevOps Engineer bij het team Load & Performance van KLM kan ik me in dit soort vragen verdiepen.",
+    "en": "When an application slows down under load, I want to know where those extra seconds go. I’m curious by nature and like to keep digging until I understand what’s happening. Alongside my studies, I’m exploring that interest as a part-time DevOps intern on KLM’s Load & Performance team."
+  },
+  "goal": {
+    "nl": "Ook thuis ben ik met techniek bezig. Ik beheer mijn eigen cloudinfrastructuur en verdiep me in automatisering en beveiliging. Mijn doel is om als DevSecOps Engineer beveiliging mee te nemen in elke stap, van de eerste regel code tot de deployment.",
+    "en": "I also run my own cloud infrastructure. It’s where I explore automation and security at my own pace. My goal is to become a DevSecOps Engineer and build security into every step, from the first line of code to deployment."
+  },
+  "interests": [
+    {
+      "label": {
+        "en": "Cloud",
+        "nl": "Cloud"
+      },
+      "question": {
+        "en": "How can a system handle a sudden spike in traffic?",
+        "nl": "Hoe vang je een plotselinge piek in verkeer op?"
+      }
+    },
+    {
+      "label": {
+        "en": "Automation",
+        "nl": "Automatisering"
+      },
+      "question": {
+        "en": "How can I make deployments repeatable with GitHub Actions?",
+        "nl": "Hoe maak ik deployments herhaalbaar met GitHub Actions?"
+      }
+    },
+    {
+      "label": {
+        "en": "Security",
+        "nl": "Security"
+      },
+      "question": {
+        "en": "How can I catch security issues before a release?",
+        "nl": "Hoe spoor ik beveiligingsproblemen op vóór een release?"
+      }
+    }
+  ]
+}

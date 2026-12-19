@@ -11,9 +11,13 @@
   font-family: 'Inter Variable', sans-serif;
   color: #f4f7ff;
   background: var(--bg);
+  scrollbar-width: none;
   scroll-behavior: smooth;
   scroll-padding-top: var(--bar);
   -webkit-font-smoothing: antialiased;
+}
+:root::-webkit-scrollbar {
+  display: none;
 }
 ::selection {
   background: #144ec1;
@@ -145,6 +149,24 @@ nav a[aria-current]::after {
   background: #040916;
 }
 #home {
+  overflow-anchor: none;
+  overflow: clip;
+  overflow-clip-margin: 48px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-scene {
+    transform: translateY(var(--hero-offset, 0px));
+    opacity: var(--hero-opacity, 1);
+  }
+  .hero-scene:focus-within:has(:focus-visible) {
+    transform: none;
+    opacity: 1;
+  }
+  .hero-base .play {
+    translate: 0 calc(-1 * var(--hero-offset, 0px));
+  }
+}
+.hero-scene {
   isolation: isolate;
   overflow: clip;
   position: relative;
@@ -153,7 +175,7 @@ nav a[aria-current]::after {
     radial-gradient(ellipse 70% 40% at 30% 100%, #09205833, transparent),
     var(--bg);
 }
-#home::before {
+.hero-scene::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -161,7 +183,7 @@ nav a[aria-current]::after {
   background: url('/stars.svg') repeat;
   mask-image: linear-gradient(90deg, transparent 3%, #0002 28%, black 68%);
 }
-#home::after {
+.hero-scene::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -360,9 +382,11 @@ h2::after {
 h2 + p {
   margin-top: 24px;
 }
-#about p {
-  font-size: clamp(19px, 1.6vw, 23px);
-  color: #c8d4e8;
+#about {
+  position: relative;
+  border-radius: clamp(24px, 3.5vw, 48px) clamp(24px, 3.5vw, 48px) 0 0;
+  border-top-color: #284570;
+  box-shadow: 0 -18px 56px #02061355;
 }
 .timeline {
   padding-left: 32px;
@@ -556,7 +580,7 @@ footer {
     top: 61%;
     width: clamp(154vw, 119svh, 230vw);
   }
-  #home::after {
+  .hero-scene::after {
     background:
       linear-gradient(105deg, #040916aa, transparent 88%),
       linear-gradient(180deg, #04091666, #040916a6 42%, #04091622 74%, #040916e6);
