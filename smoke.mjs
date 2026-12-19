@@ -22,7 +22,22 @@ try {
     await page.goto('http://127.0.0.1:4198/')
     await page.waitForSelector('h1', { timeout: 5000 })
     await page.evaluate(() => document.fonts.ready)
-    await page.waitForTimeout(900)
+    const intro = page.locator('.network-intro')
+    if (width === 320) {
+      assert.equal(await intro.count(), 0)
+    } else {
+      await intro.waitFor({ state: 'visible', timeout: 2000 })
+      if (width === 1440 || width === 390) {
+        await page.waitForTimeout(2410)
+        await page.screenshot({ path: '.test-output/terminal' + width + '.png' })
+        await page.waitForTimeout(1780)
+        await page.screenshot({ path: '.test-output/network' + width + '.png' })
+      }
+      await intro.waitFor({ state: 'detached', timeout: 7500 })
+    }
+    await page.waitForFunction(() =>
+      document.querySelector('.buttons').getAnimations().length === 0,
+    )
     await page.screenshot({ path: '.test-output/hero' + width + '.png' })
     for (const lang of ['en', 'nl']) {
       await page.click('.language')

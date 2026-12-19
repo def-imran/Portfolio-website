@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react'
+import { playGlobeIntro } from './globeIntro'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import land from './land.json'
 
 const rad = Math.PI / 180
@@ -165,11 +166,12 @@ function drawMap(ctx: Context) {
 export function Globe({ paused }: { paused: boolean }) {
   const base = useRef<HTMLCanvasElement>(null)
   const layer = useRef<HTMLCanvasElement>(null)
-  useEffect(() => {
+  useLayoutEffect(() => {
     const canvas = base.current!
     const ctx = canvas.getContext('2d')!
     ctx.setTransform(1.5, 0, 0, 1.5, 750, 750)
     drawMap(ctx)
+    return playGlobeIntro(canvas, cities, routes)
   }, [])
   useEffect(() => {
     const canvas = layer.current!
@@ -181,7 +183,8 @@ export function Globe({ paused }: { paused: boolean }) {
       if (time - last > 33) {
         ctx.clearRect(-500, -500, 1000, 1000)
         routes.forEach((route, i) => {
-          const progress = (time / (4200 + (i % 5) * 800) + i * 0.381) % 1
+          const duration = 4200 + (i % 5) * 800
+          const progress = ((time * 0.765) / duration + i * 0.381) % 1
           const head = route(progress)
           const tail = route(Math.max(0, progress - 0.065))
           const line = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y)

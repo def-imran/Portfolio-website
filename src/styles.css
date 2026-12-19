@@ -135,6 +135,15 @@ nav a[aria-current]::after {
 .hamburger {
   display: none;
 }
+.network-intro {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 50;
+  pointer-events: none;
+  background: #040916;
+}
 #home {
   isolation: isolate;
   overflow: clip;
@@ -183,6 +192,15 @@ nav a[aria-current]::after {
   width: 100%;
   position: absolute;
   inset: 0;
+}
+.portrait {
+  position: absolute;
+  right: 0;
+  top: 52%;
+  transform: translateY(-50%);
+  width: min(47%, clamp(440px, 62svh, 660px));
+  pointer-events: none;
+  mask-image: linear-gradient(black 63%, #000d 75%, transparent 100%);
 }
 .intro {
   width: 59%;
@@ -498,9 +516,21 @@ footer {
     width: 88%;
   }
   .hero {
+    flex-direction: column;
     align-items: flex-start;
-    min-height: max(580px, calc(100svh - var(--bar)));
-    padding: clamp(68px, 13svh, 135px) 0 128px;
+    min-height: calc(100svh - var(--bar));
+    padding: clamp(42px, 7svh, 72px) 0 0;
+  }
+  .portrait {
+    position: static;
+    transform: none;
+    width: min(87%, 365px);
+    margin: 32px auto 0;
+  }
+  .hero-base {
+    position: static;
+    margin-top: auto;
+    padding: 8px 0 22px;
   }
   .intro {
     width: 100%;
@@ -530,9 +560,6 @@ footer {
     background:
       linear-gradient(105deg, #040916aa, transparent 88%),
       linear-gradient(180deg, #04091666, #040916a6 42%, #04091622 74%, #040916e6);
-  }
-  .hero-base {
-    bottom: 24px;
   }
   .split,
   article {

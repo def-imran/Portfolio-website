@@ -19,6 +19,7 @@ import '@fontsource-variable/space-grotesk/index.css'
 import '@fontsource/jetbrains-mono/latin-500.css'
 import profile from './profile.json'
 import { Globe } from './Globe'
+import { Portrait } from './Portrait'
 import './styles.css'
 
 const ids = ['home', 'about', 'experience', 'projects', 'education', 'contact']
@@ -261,6 +262,7 @@ function App() {
                 {cv}
               </div>
             </motion.div>
+            <Portrait />
             <div className="hero-base">
               <a href="#about" className="explore">
                 <span />
