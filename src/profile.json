@@ -1,0 +1,96 @@
+{
+  "name": "Imran El Ouafi",
+  "role": "DevOps Engineer",
+  "intro": {
+    "en": "I’m an HBO-ICT student in Amsterdam, exploring cloud infrastructure, automation and security on my path to DevSecOps.",
+    "nl": "Ik studeer HBO-ICT in Amsterdam en verdiep me in cloudinfrastructuur, automatisering en security op weg naar DevSecOps."
+  },
+  "bio": {
+    "en": "Alongside my studies, I work as a DevOps intern on KLM’s Load & Performance team. I also manage my own cloud infrastructure. What interests me most is how systems behave under load and how to build security into the way we deploy them.",
+    "nl": "Naast mijn studie loop ik stage als DevOps Engineer bij het team Load & Performance van KLM. Ook beheer ik mijn eigen cloudinfrastructuur. Ik ben vooral benieuwd hoe systemen zich onder belasting gedragen en hoe je beveiliging meeneemt in het uitrollen van software."
+  },
+  "experience": [
+    {
+      "org": "KLM Royal Dutch Airlines",
+      "title": {
+        "en": "DevOps Engineer Intern",
+        "nl": "Stagiair DevOps Engineer"
+      },
+      "date": {
+        "en": "Since October 2026",
+        "nl": "Sinds oktober 2026"
+      },
+      "detail": {
+        "en": "Load & Performance · Part-time internship · Schiphol-Oost",
+        "nl": "Load & Performance · Deeltijdstage · Schiphol-Oost"
+      }
+    },
+    {
+      "org": "Action",
+      "title": {
+        "en": "Store Employee",
+        "nl": "Winkelmedewerker"
+      },
+      "date": {
+        "en": "March 2024 – August 2026",
+        "nl": "Maart 2024 – augustus 2026"
+      },
+      "detail": {
+        "en": "Buikslotermeerplein, Amsterdam",
+        "nl": "Buikslotermeerplein, Amsterdam"
+      }
+    }
+  ],
+  "education": [
+    {
+      "org": "Hogeschool van Amsterdam",
+      "title": {
+        "en": "HBO-ICT · Bachelor of Science",
+        "nl": "HBO-ICT · Bachelor of Science"
+      },
+      "date": {
+        "en": "September 2025 – August 2029 (expected)",
+        "nl": "September 2025 – augustus 2029 (verwacht)"
+      },
+      "detail": {
+        "en": "Amsterdam University of Applied Sciences · First-year diploma obtained",
+        "nl": "Propedeuse behaald"
+      }
+    },
+    {
+      "org": "Hervormd Lyceum West",
+      "title": {
+        "en": "HAVO · Nature & Technology",
+        "nl": "HAVO · Natuur en Techniek"
+      },
+      "date": {
+        "en": "",
+        "nl": ""
+      },
+      "detail": {
+        "en": "First year of VMBO-T, then HAVO with ICT and Business Economics as additional subjects.",
+        "nl": "Brugklas vmbo-t, daarna havo met ICT en bedrijfseconomie als extra vakken."
+      }
+    }
+  ],
+  "projects": [
+    {
+      "title": {
+        "en": "Personal cloud infrastructure",
+        "nl": "Eigen cloudinfrastructuur"
+      },
+      "description": {
+        "en": "I manage my own cloud environment alongside my studies. It gives me a place to explore how automation and security fit into the day-to-day work of running infrastructure.",
+        "nl": "Naast mijn studie beheer ik mijn eigen cloudomgeving. Daar kan ik onderzoeken hoe automatisering en beveiliging passen in het dagelijks beheer van infrastructuur."
+      }
+    }
+  ],
+  "languages": {
+    "en": "Dutch and English (fluent) · Arabic (basic)",
+    "nl": "Nederlands en Engels (vloeiend) · Arabisch (basis)"
+  },
+  "skills": [
+    "Azure · Google Cloud Platform · Docker · Kubernetes · Terraform",
+    "GitHub Actions · CI/CD · GitLab · n8n · Python · JavaScript · HTML5 · CSS3"
+  ]
+}
