@@ -6,7 +6,6 @@ import {
   ArrowUp,
   Check,
   ChevronDown,
-  Cloud,
   Download,
   Globe2,
   Menu,
@@ -21,6 +20,7 @@ import profile from './profile.json'
 import { Globe } from './Globe'
 import { Portrait } from './Portrait'
 import './styles.css'
+import { Projects } from './Projects'
 import { About } from './About'
 import { Experience } from './Experience'
 
@@ -36,7 +36,6 @@ const copy = {
     work: 'From the shop floor in Amsterdam to the Load & Performance team at Schiphol-Oost.',
     education:
       'I study HBO-ICT at the Amsterdam University of Applied Sciences, alongside my internship and personal projects.',
-    personal: 'Personal project',
     top: 'Back to top',
     language: 'Language',
     pause: 'Pause animation',
@@ -55,7 +54,6 @@ const copy = {
     work: 'Van de winkelvloer in Amsterdam naar het team Load & Performance op Schiphol-Oost.',
     education:
       'Ik studeer HBO-ICT aan de Hogeschool van Amsterdam en combineer mijn opleiding met een stage en eigen projecten.',
-    personal: 'Eigen project',
     top: 'Naar boven',
     language: 'Taal',
     pause: 'Animatie pauzeren',
@@ -299,51 +297,7 @@ function App() {
           language={language}
           paused={stopped}
         />
-        <section id="projects">
-          <div className="wrap">
-            <h2>{t.nav[3]}</h2>
-            {profile.projects.map((project) => (
-              <motion.article
-                key={project.title.en}
-                initial={reduced ? false : { opacity: 0, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-              >
-                <div className="diagram" aria-hidden="true">
-                  <svg viewBox="0 0 400 240" fill="none" stroke="currentColor">
-                    <path
-                      d="M200 86V124M76 164V124H324V164M200 124V164"
-                      strokeDasharray="5 4"
-                    />
-                    {[76, 200, 324].map((x) => (
-                      <g key={x} transform={'translate(' + x + ' 166)'}>
-                        {[0, 21].map((y) => (
-                          <g key={y} transform={'translate(0 ' + y + ')'}>
-                            <rect
-                              x="-32"
-                              width="64"
-                              height="17"
-                              rx="4"
-                              fill="#092555"
-                            />
-                            <circle cx="-21" cy="8" r="2" fill="#63daff" />
-                            <path d="M6 8h17" />
-                          </g>
-                        ))}
-                      </g>
-                    ))}
-                  </svg>
-                  <Cloud size="21%" absoluteStrokeWidth strokeWidth={2} />
-                </div>
-                <div className="project-copy">
-                  <span className="mono">{t.personal}</span>
-                  <h3>{project.title[language]}</h3>
-                  <p>{project.description[language]}</p>
-                </div>
-              </motion.article>
-            ))}
-          </div>
-        </section>
+        <Projects language={language} title={t.nav[3]} />
         <Education language={language} />
         <section id="contact" className="text-center">
           <div className="wrap">

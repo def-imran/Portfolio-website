@@ -131,6 +131,50 @@ try {
       await page.getAttribute('nav [aria-current]', 'href'),
       '#projects',
     )
+    const currentProject = page.locator('.project-slide[data-active="true"]')
+    const controls = page.locator('.slide-controls button')
+    assert.equal(
+      await currentProject.locator('a').getAttribute('href'),
+      'https://github.com/def-imran/pf-test-demo-BL-friday',
+    )
+    await page
+      .locator('#projects')
+      .screenshot({ path: '.test-output/load' + width + '.png' })
+    await controls.last().click()
+    await page.waitForTimeout(800)
+    assert.equal(
+      await currentProject.locator('a').getAttribute('href'),
+      'https://github.com/def-imran/DevSecOps-PFProject',
+    )
+    assert(
+      await currentProject
+        .locator('img')
+        .evaluate((img) => img.naturalWidth > 0),
+    )
+    await page
+      .locator('#projects')
+      .screenshot({ path: '.test-output/store' + width + '.png' })
+    await page.keyboard.press('ArrowLeft')
+    assert(
+      await currentProject
+        .locator('h3')
+        .innerText()
+        .then((text) => text.includes('Black Friday')),
+    )
+    if (width === 1440) {
+      await controls.nth(1).click()
+      await page.waitForSelector('.project-slide[data-active="true"] img', {
+        timeout: 11000,
+      })
+      await controls.nth(1).click()
+    }
+    await controls.first().click()
+    await page.locator('.slide-picker button').first().click()
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth === innerWidth,
+      ),
+    )
     await page.click('footer a')
     await page.waitForTimeout(1250)
     assert.equal(

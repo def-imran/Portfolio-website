@@ -430,44 +430,6 @@ h3 {
   font-size: 15px;
   margin-top: 6px;
 }
-article {
-  display: grid;
-  grid-template-columns: 45% 1fr;
-  border: 1px solid #243855;
-  background: #091427;
-  margin-top: 42px;
-  border-radius: 24px;
-  overflow: hidden;
-  transition: border-color 0.3s;
-}
-article:hover {
-  border-color: #2775cf;
-}
-.project-copy {
-  padding: clamp(28px, 4vw, 68px);
-  align-self: center;
-}
-.diagram {
-  position: relative;
-  display: grid;
-  place-items: center;
-  color: #4ab8ff;
-  background:
-    radial-gradient(#1654b955, transparent 68%),
-    radial-gradient(#1b427a 1px, transparent 1px) 0 0/19px 19px,
-    #061028;
-}
-.diagram svg:first-child {
-  width: 90%;
-  filter: drop-shadow(0 0 5px #006aff);
-}
-.diagram svg + svg {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-114%);
-  height: auto;
-  filter: drop-shadow(0 0 13px #007bff);
-}
 #contact {
   background:
     radial-gradient(ellipse at 50% 120%, #0a2656, transparent 65%), #080f1f;
@@ -585,22 +547,9 @@ footer {
       linear-gradient(105deg, #040916aa, transparent 88%),
       linear-gradient(180deg, #04091666, #040916a6 42%, #04091622 74%, #040916e6);
   }
-  .split,
-  article {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-  .project-copy {
-    overflow-wrap: anywhere;
-  }
   .split {
+    grid-template-columns: minmax(0, 1fr);
     gap: 38px;
-  }
-  .diagram svg:first-child {
-    width: 80%;
-  }
-  .diagram svg + svg {
-    width: 19%;
   }
   .brand {
     font-size: 18px;
