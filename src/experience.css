@@ -1,0 +1,177 @@
+section#experience {
+  overflow: clip;
+  position: relative;
+  padding-block: clamp(72px, 7vw, 110px);
+  background:
+    radial-gradient(ellipse 66% 32% at 50% 57%, #0a3b822e, transparent),
+    radial-gradient(ellipse 45% 45% at 78% 54%, #0756b51c, transparent), #040916;
+}
+#experience::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url('/stars.svg') 35% center / 780px auto repeat;
+  opacity: 0.46;
+  mask-image: linear-gradient(transparent 8%, black 38%, transparent 76%);
+}
+.journey-heading {
+  text-align: center;
+  margin: 0 auto clamp(48px, 5vw, 80px);
+  text-wrap: balance;
+}
+.journey-heading p {
+  margin: 18px auto 0;
+  max-width: 700px;
+}
+.skyline {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.skyline .beacon {
+  filter: drop-shadow(0 0 5px #1c99ff);
+}
+.skyline .jet path {
+  transform: scale(0.8);
+}
+.skyline .jet {
+  filter: drop-shadow(0 0 5px #0f9eff) drop-shadow(0 0 15px #0066ff);
+}
+.career {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  text-align: center;
+  margin-top: -1px;
+}
+.career::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #3076e7 25%,
+    #67daff 75%,
+    transparent
+  );
+  box-shadow: 0 0 18px #138dff66;
+}
+.career li {
+  position: relative;
+  padding-inline: 15px;
+}
+.milestone {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: -25px auto 22px;
+  color: #8ed3ff;
+  border-radius: 50%;
+  border: 1px solid #388dec;
+  background: linear-gradient(140deg, #102e65, #061128);
+  box-shadow:
+    0 0 0 5px #091732,
+    0 0 32px #006cff70;
+  transition:
+    box-shadow 0.3s,
+    transform 0.3s;
+}
+.career li:last-child .milestone {
+  color: white;
+  border-color: #9deeff;
+  background: linear-gradient(140deg, #27afff, #1455eb 74%);
+}
+.career li:hover .milestone {
+  transform: scale(1.09);
+  box-shadow:
+    0 0 0 6px #0c2249,
+    0 0 42px #009dff99;
+}
+.career h3 {
+  margin: 12px 0 8px;
+  font-size: clamp(25px, 2.2vw, 34px);
+}
+.career strong {
+  font-size: 17px;
+  font-weight: 500;
+  color: #d7e3fc;
+}
+.career p {
+  display: flex;
+  gap: 7px;
+  align-items: baseline;
+  justify-content: center;
+  font-size: 15px;
+  margin-top: 6px;
+  text-wrap: balance;
+}
+.career p svg {
+  color: #719ccb;
+  flex-shrink: 0;
+  align-self: center;
+}
+@media (max-width: 760px) {
+  .journey-heading {
+    margin-bottom: 36px;
+  }
+  .journey-heading p {
+    font-size: 16px;
+  }
+  .skyline {
+    width: 130%;
+    margin-left: -15%;
+  }
+  .skyline .jet path {
+    transform: scale(1.04);
+  }
+  .career {
+    text-align: left;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 38px;
+    margin-top: 0;
+    padding-top: 42px;
+  }
+  .career::before {
+    top: 0;
+    left: 21px;
+    width: 2px;
+    height: calc(100% - 32px);
+    background: linear-gradient(
+      transparent,
+      #2669ca 20%,
+      #5dbdff 60%,
+      transparent
+    );
+  }
+  .career li {
+    padding: 0 0 0 62px;
+  }
+  .milestone {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+  }
+  .career h3 {
+    font-size: clamp(21px, 5vw, 26px);
+    margin-block: 6px;
+  }
+  .career p {
+    justify-content: start;
+    font-size: 14px;
+  }
+  .career .mono {
+    font-size: 12px;
+  }
+  .career strong {
+    font-size: 16px;
+  }
+}

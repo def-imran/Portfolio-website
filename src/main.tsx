@@ -22,6 +22,7 @@ import { Globe } from './Globe'
 import { Portrait } from './Portrait'
 import './styles.css'
 import { About } from './About'
+import { Experience } from './Experience'
 
 const ids = ['home', 'about', 'experience', 'projects', 'education', 'contact']
 const copy = {
@@ -65,22 +66,18 @@ const copy = {
   },
 }
 type Language = keyof typeof copy
-type TimelineProps = {
-  section: 'experience' | 'education'
-  language: Language
-}
 
-function Timeline({ section, language }: TimelineProps) {
+function Education({ language }: { language: Language }) {
   const t = copy[language]
   return (
-    <section id={section}>
+    <section id="education">
       <div className="wrap split">
         <div>
-          <h2>{t.nav[ids.indexOf(section)]}</h2>
-          <p>{section === 'experience' ? t.work : t.education}</p>
+          <h2>{t.nav[4]}</h2>
+          <p>{t.education}</p>
         </div>
         <ol className="timeline">
-          {profile[section].map((item) => (
+          {profile.education.map((item) => (
             <li key={item.org}>
               {item.date[language] && (
                 <span className="mono">{item.date[language]}</span>
@@ -126,7 +123,10 @@ function App() {
       const offset = Math.max(0, Math.min(window.scrollY, visibleAbout, height))
       if (offset !== lastOffset) {
         home.style.setProperty('--hero-offset', offset * 0.62 + 'px')
-        home.style.setProperty('--hero-opacity', String(1 - 0.68 * offset / height))
+        home.style.setProperty(
+          '--hero-opacity',
+          String(1 - (0.68 * offset) / height),
+        )
         lastOffset = offset
       }
       const bottom =
@@ -293,7 +293,12 @@ function App() {
           </div>
         </section>
         <About language={language} title={t.about} paused={stopped} />
-        <Timeline section="experience" language={language} />
+        <Experience
+          title={t.nav[2]}
+          introduction={t.work}
+          language={language}
+          paused={stopped}
+        />
         <section id="projects">
           <div className="wrap">
             <h2>{t.nav[3]}</h2>
@@ -339,7 +344,7 @@ function App() {
             ))}
           </div>
         </section>
-        <Timeline section="education" language={language} />
+        <Education language={language} />
         <section id="contact" className="text-center">
           <div className="wrap">
             <h2>{t.contact}</h2>

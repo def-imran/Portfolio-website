@@ -76,6 +76,7 @@ try {
       assert.equal(await download.failure(), null)
     }
     await page.click('.play')
+    await page.click('.play')
     await page
       .locator('#about')
       .evaluate((el) => el.scrollIntoView({ behavior: 'instant' }))
@@ -94,6 +95,35 @@ try {
     await page
       .locator('#about')
       .screenshot({ path: '.test-output/profile' + width + '.png' })
+    // Inspect the career panorama with the user's normal motion settings.
+    await page
+      .locator('#experience')
+      .evaluate((el) => el.scrollIntoView({ behavior: 'instant' }))
+    const jobs = page.locator('.career li')
+    assert.equal(await jobs.count(), 2)
+    assert.match(await jobs.first().innerText(), /Action/)
+    assert.match(await jobs.last().innerText(), /KLM/)
+    await page.waitForTimeout(300)
+    await page
+      .locator('#experience')
+      .screenshot({ path: '.test-output/jobs' + width + '.png' })
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth === innerWidth,
+      ),
+    )
+    if (width === 1440 || width === 320) {
+      const aircraft = page.locator('.jet')
+      const before = await aircraft.boundingBox()
+      await page.waitForTimeout(650)
+      const after = await aircraft.boundingBox()
+      assert(
+        width === 320
+          ? Math.abs(after.x - before.x) < 1
+          : after.x > before.x + 30,
+        'Plane should fly without scrolling and stay still with reduced motion',
+      )
+    }
     if (width < 940) await page.click('.hamburger')
     await page.click('nav [href="#projects"]')
     await page.waitForTimeout(1250)
