@@ -148,9 +148,19 @@ nav a[aria-current]::after {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: -3;
   background: url('/stars.svg') repeat;
   mask-image: linear-gradient(90deg, transparent 3%, #0002 28%, black 68%);
+}
+#home::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #040916f5 0%, #040916cc 27%, #04091645 63%, #04091629),
+    linear-gradient(180deg, #04091670, transparent 26%, transparent 64%, #040916db);
 }
 .hero {
   min-height: clamp(640px, calc(100svh - var(--bar)), 1000px);
@@ -161,11 +171,11 @@ nav a[aria-current]::after {
 }
 .globe {
   position: absolute;
-  z-index: -1;
-  width: min(80%, 99svh);
+  z-index: -2;
+  width: min(116vw, clamp(1300px, 185svh, 2100px));
   aspect-ratio: 1;
-  top: 48%;
-  left: 80%;
+  top: 56%;
+  left: 60%;
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
@@ -433,10 +443,7 @@ footer {
   .wrap {
     width: 90%;
   }
-  .globe {
-    left: 79%;
-    width: min(73%, 99svh);
-  }
+
   nav {
     gap: 18px;
   }
@@ -476,10 +483,7 @@ footer {
   .intro p {
     font-size: 16px;
   }
-  .globe {
-    left: 79%;
-    width: 73%;
-  }
+
   .btn {
     font-size: 14px;
     height: 50px;
@@ -494,9 +498,9 @@ footer {
     width: 88%;
   }
   .hero {
-    display: block;
-    min-height: 0;
-    padding: clamp(52px, 8svh, 78px) 0 0;
+    align-items: flex-start;
+    min-height: max(580px, calc(100svh - var(--bar)));
+    padding: clamp(68px, 13svh, 135px) 0 128px;
   }
   .intro {
     width: 100%;
@@ -518,27 +522,17 @@ footer {
     line-height: 1.65;
   }
   .globe {
-    position: relative;
-    left: 50%;
-    width: min(132%, 650px);
-    transform: translateX(-50%);
-    margin: -5% 0 -7%;
-    top: auto;
+    left: 58%;
+    top: 61%;
+    width: clamp(154vw, 119svh, 230vw);
   }
-  .hero {
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-  }
-  .intro {
-    order: -1;
+  #home::after {
+    background:
+      linear-gradient(105deg, #040916aa, transparent 88%),
+      linear-gradient(180deg, #04091666, #040916a6 42%, #04091622 74%, #040916e6);
   }
   .hero-base {
-    position: relative;
-    bottom: 20px;
-  }
-  #home::before {
-    mask-image: linear-gradient(transparent, black 64%);
+    bottom: 24px;
   }
   .split,
   article {

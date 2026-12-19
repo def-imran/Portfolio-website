@@ -238,8 +238,8 @@ function App() {
       </header>
       <main>
         <section id="home">
+          <Globe paused={stopped} />
           <div className="wrap hero">
-            <Globe paused={stopped} />
             <motion.div
               className="intro"
               initial={reduced ? false : { opacity: 0, y: 14 }}
