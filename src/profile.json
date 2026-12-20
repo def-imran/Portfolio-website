@@ -6,8 +6,8 @@
   },
   "role": "DevOps Engineer",
   "intro": {
-    "en": "I’m an HBO-ICT student in Amsterdam, exploring cloud infrastructure, automation and security on my path to DevSecOps.",
-    "nl": "Ik studeer HBO-ICT in Amsterdam en verdiep me in cloudinfrastructuur, automatisering en security op weg naar DevSecOps."
+    "en": "I study HBO-ICT at the Amsterdam University of Applied Sciences and combine my studies with hands-on experience in DevOps. My goal is to become a DevSecOps Engineer.",
+    "nl": "Ik studeer HBO-ICT aan de Hogeschool van Amsterdam en combineer mijn studie met praktijkervaring in DevOps. Mijn ambitie is om door te groeien tot DevSecOps Engineer."
   },
   "bio": {
     "en": "Alongside my studies, I work as a DevOps intern on KLM’s Load & Performance team. I also manage my own cloud infrastructure. What interests me most is how systems behave under load and how to build security into the way we deploy them.",
@@ -25,8 +25,8 @@
         "nl": "Sinds oktober 2026"
       },
       "detail": {
-        "en": "Load & Performance · Part-time internship · Schiphol-Oost",
-        "nl": "Load & Performance · Deeltijdstage · Schiphol-Oost"
+        "en": "Load & Performance · Additional internship · Schiphol-Oost",
+        "nl": "Load & Performance · Extra stage · Schiphol-Oost"
       }
     },
     {
