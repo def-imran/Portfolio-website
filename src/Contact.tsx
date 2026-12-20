@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { memo, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useInView } from 'motion/react'
 import { Copy, Check, Mail, Phone, MapPin } from 'lucide-react'
 import profile from './profile.json'
@@ -25,7 +25,7 @@ const labels = {
 type Language = keyof typeof labels
 
 // Each side of the wave converges on the same point below the paper plane.
-function Signal() {
+const Signal = memo(function Signal() {
   return (
     <div className="signal-art" data-enter="center" aria-hidden="true">
       <svg
@@ -122,7 +122,7 @@ function Signal() {
       </svg>
     </div>
   )
-}
+})
 
 function ContactLink({
   value,

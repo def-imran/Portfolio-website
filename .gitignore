@@ -5,4 +5,5 @@ dist/
 public/*.pdf
 !public/Imran-El-Ouafi-CV.pdf
 src/land.json
+src/landRows.json
 .test-output/

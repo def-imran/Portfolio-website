@@ -1,7 +1,8 @@
-import { useState, type PointerEvent } from 'react'
+import { useRef, useState, type PointerEvent } from 'react'
 import { Cloud, ShieldCheck, Workflow } from 'lucide-react'
 import {
   motion,
+  useInView,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -236,6 +237,8 @@ export function About({
   paused: boolean
 }) {
   const [selected, setSelected] = useState(2)
+  const stack = useRef<HTMLElement>(null)
+  const visible = useInView(stack)
   return (
     <section id="about">
       <div className="wrap about-layout">
@@ -245,7 +248,7 @@ export function About({
           <p>{about.experience[language]}</p>
           <p>{about.goal[language]}</p>
         </div>
-        <figure className="stack" data-paused={paused}>
+        <figure ref={stack} className="stack" data-paused={paused || !visible}>
           <Infrastructure selected={selected} paused={paused} />
           <div
             className="topics"

@@ -1,6 +1,6 @@
 import { playGlobeIntro } from './globeIntro'
 import { useEffect, useLayoutEffect, useRef } from 'react'
-import land from './land.json'
+import land from './landRows.json'
 
 const rad = Math.PI / 180
 const R = 350
@@ -116,21 +116,28 @@ function drawMap(ctx: Context) {
       if (x * x + y * y < R * R) ctx.fillRect(x, y, 1.3, 1.3)
     }
   }
-  for (const point of land) {
-    const { x, y, z } = project(point)
-    if (z <= 0) continue
-    const light = (1 - z) * 0.5 - y / 900 + Math.sin(x * 0.45 + y) * 0.12
-    ctx.fillStyle =
-      light > 0.42
-        ? '#6ccaff'
-        : light > 0.22
-          ? '#319aff'
-          : light > 0
-            ? '#187cff'
-            : '#155cdd'
-    ctx.beginPath()
-    ctx.arc(x, y, 0.76 + z * 0.91, 0, 2 * Math.PI)
-    ctx.fill()
+  const dots = ['#6ccaff', '#319aff', '#187cff', '#155cdd'].map((color) => ({
+    color,
+    path: new Path2D(),
+  }))
+  for (const { lat, count, spans } of land) {
+    for (let i = 0; i < spans.length; i += 2) {
+      for (let col = spans[i]; col < spans[i + 1]; col++) {
+        const lon = Math.round(((col * 360) / count - 180) * 10) / 10
+        const { x, y, z } = project([lon, lat])
+        if (z <= 0) continue
+        const light = (1 - z) * 0.5 - y / 900 + Math.sin(x * 0.45 + y) * 0.12
+        const { path } =
+          dots[light > 0.42 ? 0 : light > 0.22 ? 1 : light > 0 ? 2 : 3]
+        const radius = 0.76 + z * 0.91
+        path.moveTo(x + radius, y)
+        path.arc(x, y, radius, 0, 2 * Math.PI)
+      }
+    }
+  }
+  for (const { color, path } of dots) {
+    ctx.fillStyle = color
+    ctx.fill(path)
   }
   const shade = ctx.createLinearGradient(-70, -270, 100, 350)
   shade.addColorStop(0, '#02091b00')
@@ -177,10 +184,17 @@ export function Globe({ paused }: { paused: boolean }) {
     const canvas = layer.current!
     const ctx = canvas.getContext('2d')!
     ctx.setTransform(1, 0, 0, 1, 500, 500)
+    const intro = document.querySelector<HTMLElement>('.network-intro')
+    const spark = document.createElement('canvas')
+    spark.width = spark.height = 16
+    glow(spark.getContext('2d')!, 8, 8, 8, 1)
     let frame = 0,
       last = 0
     function tick(time: number) {
-      if (time - last > 33) {
+      if (
+        time - last > 33 &&
+        (!intro?.isConnected || Number(intro.style.opacity || 1) < 1)
+      ) {
         ctx.clearRect(-500, -500, 1000, 1000)
         routes.forEach((route, i) => {
           const duration = 4200 + (i % 5) * 800
@@ -196,7 +210,7 @@ export function Globe({ paused }: { paused: boolean }) {
           ctx.strokeStyle = line
           ctx.lineWidth = 2
           ctx.stroke()
-          glow(ctx, head.x, head.y, 8, 1)
+          ctx.drawImage(spark, head.x - 8, head.y - 8)
         })
         last = time
       }

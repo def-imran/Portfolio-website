@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { memo, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { motion, MotionConfig, useReducedMotion } from 'motion/react'
 import {
@@ -21,12 +21,18 @@ import { Globe } from './Globe'
 import { Portrait } from './Portrait'
 import './styles.css'
 import { Contact } from './Contact'
-import { Projects } from './Projects'
-import { About } from './About'
-import { Experience } from './Experience'
-import { Education } from './Education'
+import { Projects as ProjectSection } from './Projects'
+import { About as AboutSection } from './About'
+import { Experience as ExperienceSection } from './Experience'
+import { Education as EducationSection } from './Education'
 import { useSectionEntrances } from './useSectionEntrances'
 import { SectionRoute, sectionIds as ids } from './SectionRoute'
+
+// Moving the navigation highlight shouldn't recreate the SVG scenes.
+const About = memo(AboutSection)
+const Experience = memo(ExperienceSection)
+const Projects = memo(ProjectSection)
+const Education = memo(EducationSection)
 
 const copy = {
   en: {
@@ -97,13 +103,36 @@ function App() {
     const home = sections[0]
     let lastOffset = -1
     let heroFinished = false
+    let height = 0,
+      end = 0,
+      header = 0,
+      heroBottom = 0
+    let stops: number[] = []
+    let currentIndex = -1
+    // Measure on layout changes only. Scroll frames just update progress.
+    function measure() {
+      height = window.innerHeight
+      header = home.offsetTop
+      heroBottom = home.getBoundingClientRect().bottom + window.scrollY
+      end = document.documentElement.scrollHeight - height
+      const trigger = Math.max(height * 0.32, header + 1)
+      stops = sections.map((section, index) =>
+        index === 0
+          ? 0
+          : Math.min(
+              end,
+              section.getBoundingClientRect().top + window.scrollY - trigger,
+            ),
+      )
+      track()
+    }
     function track() {
-      const height = window.innerHeight
+      const y = window.scrollY
       // Retire the overlap once the hero is covered or the user returns to the top.
       if (!heroFinished) {
-        const bottom = home.getBoundingClientRect().bottom
-        const offset = Math.max(0, Math.min(window.scrollY, height - bottom))
-        if (bottom <= home.offsetTop + 1 || (lastOffset > 0 && offset === 0)) {
+        const bottom = heroBottom - y
+        const offset = Math.max(0, Math.min(y, height - bottom))
+        if (bottom <= header + 1 || (lastOffset > 0 && offset === 0)) {
           heroFinished = true
           home.style.removeProperty('--hero-offset')
           home.style.removeProperty('--hero-opacity')
@@ -116,46 +145,34 @@ function App() {
           lastOffset = offset
         }
       }
-      // The header and circuit share the same activation points. Contact
-      // can reach the bottom of the page before it reaches the trigger.
-      const end = document.documentElement.scrollHeight - height
-      const trigger = Math.max(height * 0.32, home.offsetTop + 1)
-      const stops = sections.map((section, index) =>
-        index === 0
-          ? 0
-          : Math.min(
-              end,
-              section.getBoundingClientRect().top + window.scrollY - trigger,
-            ),
-      )
       const last = stops.length - 1
-      const current =
-        window.scrollY >= end - 2
-          ? last
-          : Math.max(0, stops.filter((y) => y <= window.scrollY).length - 1)
+      let current = y >= end - 2 ? last : 0
+      while (current < last && y >= stops[current + 1]) current++
       const fraction =
         current === last
           ? 0
           : Math.max(
               0,
-              (window.scrollY - stops[current]) /
-                (stops[current + 1] - stops[current]),
+              (y - stops[current]) / (stops[current + 1] - stops[current]),
             )
       route.current?.style.setProperty(
         '--route-progress',
         String(current + fraction),
       )
-      setActive(ids[current])
+      if (current !== currentIndex) {
+        currentIndex = current
+        setActive(ids[current])
+      }
     }
-    const observer = new ResizeObserver(track)
+    const observer = new ResizeObserver(measure)
     sections.forEach((section) => observer.observe(section))
-    track()
+    measure()
     window.addEventListener('scroll', track, { passive: true })
-    window.addEventListener('resize', track)
+    window.addEventListener('resize', measure)
     return () => {
       observer.disconnect()
       window.removeEventListener('scroll', track)
-      window.removeEventListener('resize', track)
+      window.removeEventListener('resize', measure)
     }
   }, [])
   useEffect(() => {

@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { memo, useRef } from 'react'
 import { useInView } from 'motion/react'
 import { MapPin, Plane, Store } from 'lucide-react'
 import profile from './profile.json'
@@ -185,7 +185,6 @@ function Train() {
 function RailJourney({ paused }: { paused: boolean }) {
   const scene = useRef<HTMLDivElement>(null)
   const inView = useInView(scene)
-  const path = 'M0 294H1200'
   return (
     <div
       ref={scene}
@@ -193,186 +192,193 @@ function RailJourney({ paused }: { paused: boolean }) {
       data-enter
       data-static={paused || !inView}
     >
-      <svg className="skyline" viewBox="0 0 1200 326" aria-hidden="true">
-        <defs>
-          <linearGradient id="facade" x2="0" y2="1">
-            <stop stopColor="#0d3369" />
-            <stop offset="1" stopColor="#06142e" />
-          </linearGradient>
-          <pattern
-            id="terminal-windows"
-            width="13"
-            height="8"
-            patternUnits="userSpaceOnUse"
-          >
-            <rect width="13" height="8" fill="#0c2450" />
-            <rect width="10" height="5" fill="#2872b5" />
-          </pattern>
-          <linearGradient id="city-fade">
-            <stop stopColor="white" stopOpacity="0" />
-            <stop offset=".09" stopColor="white" />
-            <stop offset=".91" stopColor="white" />
-            <stop offset="1" stopColor="white" stopOpacity="0" />
-          </linearGradient>
-          <linearGradient id="train-shell" x2="0" y2="1">
-            <stop stopColor="#edfbff" />
-            <stop offset="1" stopColor="#62baff" />
-          </linearGradient>
-          <linearGradient id="headlight">
-            <stop stopColor="#a4ebff" stopOpacity=".76" />
-            <stop offset="1" stopColor="#65c8ff" stopOpacity="0" />
-          </linearGradient>
-          <mask
-            id="city-mask"
-            maskUnits="userSpaceOnUse"
-            x="0"
-            y="0"
-            width="1200"
-            height="326"
-          >
-            <rect width="1200" height="326" fill="url(#city-fade)" />
-          </mask>
-          <linearGradient
-            id="scan-light"
-            gradientUnits="userSpaceOnUse"
-            x2="1200"
-          >
-            <stop stopColor="#007aff" stopOpacity="0" />
-            <stop offset=".23" stopColor="#2faaff" />
-            <stop offset=".5" stopColor="#dbffff" />
-            <stop offset=".77" stopColor="#2faaff" />
-            <stop offset="1" stopColor="#007aff" stopOpacity="0" />
-          </linearGradient>
-          <linearGradient id="scan-trail" x2="0" y2="1">
-            <stop stopColor="#23beff" stopOpacity=".4" />
-            <stop offset="1" stopColor="#1669ff" stopOpacity="0" />
-          </linearGradient>
-          <pattern
-            id="scan-grid"
-            width="32"
-            height="32"
-            patternUnits="userSpaceOnUse"
-          >
-            <path
-              d="M32 0H0V32"
-              fill="none"
-              stroke="#62dcff"
-              strokeOpacity=".6"
-            />
-          </pattern>
-          <clipPath id="scan-area">
-            <rect width="1200" height="246" />
-          </clipPath>
-        </defs>
-        <g mask="url(#city-mask)" className="cityscape">
-          {Array.from({ length: 120 }, (_, i) => {
-            const h = 14 + ((i * 47) % 37) + 32 * Math.cos(i * 0.05) ** 2
-            return (
-              <rect
-                key={i}
-                x={i * 10}
-                y={244 - h}
-                height={h}
-                width={7 + (i % 17)}
-                fill="#0b2350"
-                opacity=".65"
-              />
-            )
-          })}
-          <CanalHouses />
-          <Airport />
-          <path d="M0 244H1200" stroke="#2f74c6" />
-          <path
-            d="M0 249H1200"
-            stroke="#488ee8"
-            strokeDasharray="1 9"
-            strokeWidth="4"
-          />
-        </g>
-        <g clipPath="url(#scan-area)" mask="url(#city-mask)">
-          <g className="city-scan">
-            <rect width="1200" height="104" fill="url(#scan-trail)" />
-            <rect width="1200" height="64" fill="url(#scan-grid)" />
-            <path
-              d="M0 0H1200"
-              stroke="url(#scan-light)"
-              strokeWidth="2.5"
-              className="beacon"
-            />
-          </g>
-        </g>
-        {[300, 900].map((x) => (
-          <g
-            key={x}
-            className={x === 300 ? 'route-pin' : 'route-pin destination'}
-          >
-            <circle
-              className="route-ping"
-              cx={x}
-              cy="124"
-              r="12"
-              stroke="#6de5ff"
-              fill="none"
-              vectorEffect="non-scaling-stroke"
-            />
-            <path
-              d={'M' + x + ' 124V326'}
-              stroke="#68c7ff"
-              strokeWidth="1.5"
-              strokeDasharray="3 5"
-            />
-            <circle cx={x} cy="124" r="12" stroke="#4aaafa" fill="#07397d" />
-            <circle cx={x} cy="124" r="5" fill="#cdf6ff" className="beacon" />
-            <text
-              className="station-label"
-              textAnchor="middle"
-              x={x}
-                y="46"
-              fill="#87caff"
-            >
-              {x === 300 ? 'Amsterdam' : 'Schiphol'}
-            </text>
-            <path
-                d={'M' + x + ' 61V112'}
-              stroke="#68c7ff"
-              strokeDasharray="3 5"
-            />
-          </g>
-        ))}
-        <g mask="url(#city-mask)">
-          <g className="route-guide">
-            <path d="M0 301H1200" stroke="#143360" strokeWidth="11" />
-            <path
-              d="M0 300H1200"
-              stroke="#427dc2"
-              strokeDasharray="3 10"
-              strokeWidth="4"
-            />
-            <path d={path} stroke="#5bbbff" strokeWidth="2" />
-            {Array.from({ length: 12 }, (_, i) => (
-              <path
-                key={i}
-                transform={'translate(' + (50 + i * 100) + ' 306)'}
-                d="M-17 0H17L6 10V20H-6V10Z"
-                fill="#123565"
-              />
-            ))}
-          </g>
-          <path
-            className="route-echo beacon"
-            d={path}
-            pathLength="1"
-            stroke="#acfbff"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeDasharray=".16 1"
-          />
-          <Train />
-        </g>
-      </svg>
+      <Skyline />
     </div>
   )
 }
+
+const Skyline = memo(function Skyline() {
+  const path = 'M0 294H1200'
+  return (
+    <svg className="skyline" viewBox="0 0 1200 326" aria-hidden="true">
+      <defs>
+        <linearGradient id="facade" x2="0" y2="1">
+          <stop stopColor="#0d3369" />
+          <stop offset="1" stopColor="#06142e" />
+        </linearGradient>
+        <pattern
+          id="terminal-windows"
+          width="13"
+          height="8"
+          patternUnits="userSpaceOnUse"
+        >
+          <rect width="13" height="8" fill="#0c2450" />
+          <rect width="10" height="5" fill="#2872b5" />
+        </pattern>
+        <linearGradient id="city-fade">
+          <stop stopColor="white" stopOpacity="0" />
+          <stop offset=".09" stopColor="white" />
+          <stop offset=".91" stopColor="white" />
+          <stop offset="1" stopColor="white" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id="train-shell" x2="0" y2="1">
+          <stop stopColor="#edfbff" />
+          <stop offset="1" stopColor="#62baff" />
+        </linearGradient>
+        <linearGradient id="headlight">
+          <stop stopColor="#a4ebff" stopOpacity=".76" />
+          <stop offset="1" stopColor="#65c8ff" stopOpacity="0" />
+        </linearGradient>
+        <mask
+          id="city-mask"
+          maskUnits="userSpaceOnUse"
+          x="0"
+          y="0"
+          width="1200"
+          height="326"
+        >
+          <rect width="1200" height="326" fill="url(#city-fade)" />
+        </mask>
+        <linearGradient
+          id="scan-light"
+          gradientUnits="userSpaceOnUse"
+          x2="1200"
+        >
+          <stop stopColor="#007aff" stopOpacity="0" />
+          <stop offset=".23" stopColor="#2faaff" />
+          <stop offset=".5" stopColor="#dbffff" />
+          <stop offset=".77" stopColor="#2faaff" />
+          <stop offset="1" stopColor="#007aff" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id="scan-trail" x2="0" y2="1">
+          <stop stopColor="#23beff" stopOpacity=".4" />
+          <stop offset="1" stopColor="#1669ff" stopOpacity="0" />
+        </linearGradient>
+        <pattern
+          id="scan-grid"
+          width="32"
+          height="32"
+          patternUnits="userSpaceOnUse"
+        >
+          <path
+            d="M32 0H0V32"
+            fill="none"
+            stroke="#62dcff"
+            strokeOpacity=".6"
+          />
+        </pattern>
+        <clipPath id="scan-area">
+          <rect width="1200" height="246" />
+        </clipPath>
+      </defs>
+      <g mask="url(#city-mask)" className="cityscape">
+        {Array.from({ length: 120 }, (_, i) => {
+          const h = 14 + ((i * 47) % 37) + 32 * Math.cos(i * 0.05) ** 2
+          return (
+            <rect
+              key={i}
+              x={i * 10}
+              y={244 - h}
+              height={h}
+              width={7 + (i % 17)}
+              fill="#0b2350"
+              opacity=".65"
+            />
+          )
+        })}
+        <CanalHouses />
+        <Airport />
+        <path d="M0 244H1200" stroke="#2f74c6" />
+        <path
+          d="M0 249H1200"
+          stroke="#488ee8"
+          strokeDasharray="1 9"
+          strokeWidth="4"
+        />
+      </g>
+      <g clipPath="url(#scan-area)" mask="url(#city-mask)">
+        <g className="city-scan">
+          <rect width="1200" height="104" fill="url(#scan-trail)" />
+          <rect width="1200" height="64" fill="url(#scan-grid)" />
+          <path
+            d="M0 0H1200"
+            stroke="url(#scan-light)"
+            strokeWidth="2.5"
+            className="beacon"
+          />
+        </g>
+      </g>
+      {[300, 900].map((x) => (
+        <g
+          key={x}
+          className={x === 300 ? 'route-pin' : 'route-pin destination'}
+        >
+          <circle
+            className="route-ping"
+            cx={x}
+            cy="124"
+            r="12"
+            stroke="#6de5ff"
+            fill="none"
+            vectorEffect="non-scaling-stroke"
+          />
+          <path
+            d={'M' + x + ' 124V326'}
+            stroke="#68c7ff"
+            strokeWidth="1.5"
+            strokeDasharray="3 5"
+          />
+          <circle cx={x} cy="124" r="12" stroke="#4aaafa" fill="#07397d" />
+          <circle cx={x} cy="124" r="5" fill="#cdf6ff" className="beacon" />
+          <text
+            className="station-label"
+            textAnchor="middle"
+            x={x}
+            y="46"
+            fill="#87caff"
+          >
+            {x === 300 ? 'Amsterdam' : 'Schiphol'}
+          </text>
+          <path
+            d={'M' + x + ' 61V112'}
+            stroke="#68c7ff"
+            strokeDasharray="3 5"
+          />
+        </g>
+      ))}
+      <g mask="url(#city-mask)">
+        <g className="route-guide">
+          <path d="M0 301H1200" stroke="#143360" strokeWidth="11" />
+          <path
+            d="M0 300H1200"
+            stroke="#427dc2"
+            strokeDasharray="3 10"
+            strokeWidth="4"
+          />
+          <path d={path} stroke="#5bbbff" strokeWidth="2" />
+          {Array.from({ length: 12 }, (_, i) => (
+            <path
+              key={i}
+              transform={'translate(' + (50 + i * 100) + ' 306)'}
+              d="M-17 0H17L6 10V20H-6V10Z"
+              fill="#123565"
+            />
+          ))}
+        </g>
+        <path
+          className="route-echo beacon"
+          d={path}
+          pathLength="1"
+          stroke="#acfbff"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeDasharray=".16 1"
+        />
+        <Train />
+      </g>
+    </svg>
+  )
+})
 
 type ExperienceProps = {
   language: 'en' | 'nl'

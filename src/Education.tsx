@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { memo, useEffect, useRef, useState } from 'react'
 import { Atom, BadgeCheck, Cpu } from 'lucide-react'
 import { motion, useInView, useReducedMotion } from 'motion/react'
 import profile from './profile.json'
@@ -45,7 +45,7 @@ const tracks = ['#52dfff', '#468aff', '#939aff'].map((color, i) => ({
   chip: outline(i, true),
 }))
 
-function CircuitBoard() {
+const CircuitBoard = memo(function CircuitBoard() {
   return (
     <g>
       {[0, 90, 180, 270].map((angle) => (
@@ -129,9 +129,15 @@ function CircuitBoard() {
       />
     </g>
   )
-}
+})
 
-function StudyGraphic({ chip, paused }: { chip: boolean; paused: boolean }) {
+const StudyGraphic = memo(function StudyGraphic({
+  chip,
+  paused,
+}: {
+  chip: boolean
+  paused: boolean
+}) {
   const reduced = useReducedMotion()
   const scene = useRef<SVGSVGElement>(null)
   const inView = useInView(scene)
@@ -143,6 +149,7 @@ function StudyGraphic({ chip, paused }: { chip: boolean; paused: boolean }) {
       viewBox="-290 -265 580 530"
       aria-hidden="true"
       className="study-art"
+      data-chip={chip}
       data-static={staticView || !inView}
     >
       <defs>
@@ -268,7 +275,7 @@ function StudyGraphic({ chip, paused }: { chip: boolean; paused: boolean }) {
       ))}
     </svg>
   )
-}
+})
 
 export function Education({ language, title, paused }: EducationProps) {
   const section = useRef<HTMLElement>(null)

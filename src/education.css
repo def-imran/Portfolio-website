@@ -171,6 +171,7 @@ section#education {
 .chip-pulse {
   animation: chip-flow 2.4s linear infinite;
 }
+.study-art[data-chip='false'] .chip-pulse,
 .study-art[data-static='true'] :is(.electron, .chip-pulse) {
   animation-play-state: paused;
 }
