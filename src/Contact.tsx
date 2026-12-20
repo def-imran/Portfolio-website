@@ -27,7 +27,7 @@ type Language = keyof typeof labels
 // Each side of the wave converges on the same point below the paper plane.
 function Signal() {
   return (
-    <div className="signal-art" aria-hidden="true">
+    <div className="signal-art" data-enter="center" aria-hidden="true">
       <svg
         className="signal-lines"
         viewBox="0 0 1440 240"
@@ -62,6 +62,9 @@ function Signal() {
                 <g key={i}>
                   <path
                     d={d}
+                    className="signal-strand"
+                    pathLength="1"
+                    style={{ animationDelay: Math.abs(k) * 18 + 'ms' }}
                     stroke="url(#wave-ink)"
                     opacity={0.62 - Math.abs(k) * 0.05}
                   />
@@ -103,8 +106,14 @@ function Signal() {
         </defs>
         <path d="M43 74L51 111L116 14Z" fill="#1442b5" stroke="#329aff" />
         <path d="M51 111L59 83L83 91Z" fill="#0072eb" stroke="#42b6ff" />
-        <path d="M9 58L116 14L43 74Z" fill="url(#paper-top)" stroke="#baf4ff" />
         <path
+          className="left-wing"
+          d="M9 58L116 14L43 74Z"
+          fill="url(#paper-top)"
+          stroke="#baf4ff"
+        />
+        <path
+          className="right-wing"
           d="M55 82L116 14L93 112Z"
           fill="url(#paper-wing)"
           stroke="#98eaff"
@@ -179,7 +188,7 @@ export function Contact({
   return (
     <section id="contact" ref={ref} data-static={paused || !inView}>
       <Signal />
-      <div className="wrap">
+      <div className="wrap" data-enter>
         <h2>{labels[language].title}</h2>
         <p>
           <MapPin size={16} aria-hidden="true" />

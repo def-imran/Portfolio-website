@@ -26,6 +26,8 @@ function CanalHouses() {
       {heights.map((height, i) => (
         <g
           key={i}
+          className="canal-house"
+          style={{ animationDelay: 0.1 + i * 0.032 + 's' }}
           transform={'translate(' + (i * 37 - 10) + ' ' + (244 - height) + ')'}
         >
           <rect width="36" height={height} fill="url(#facade)" />
@@ -88,7 +90,7 @@ function Airport() {
         d="M1036 182L1200 173V188H1041ZM995 240V215H1200V240Z"
         fill="url(#terminal-windows)"
       />
-      <g transform="translate(969 244)">
+      <g className="control-tower" transform="translate(969 244)">
         <path d="M-12 0L-10 -102L-24 -112V-123H24V-112L10 -102L12 0Z" />
         <path
           d="M-21 -121L-32 -143H32L21 -121Z"
@@ -168,7 +170,7 @@ function FlightPath({ paused }: { paused: boolean }) {
   const still = reduced || (paused && position.get() === 0)
   const path = 'M300 124 Q600 -76 900 124'
   return (
-    <div ref={scene}>
+    <div ref={scene} className="flight-stage" data-enter>
       <svg
         className="skyline"
 
@@ -198,8 +200,39 @@ function FlightPath({ paused }: { paused: boolean }) {
           <mask id="city-mask">
             <rect width="1200" height="252" fill="url(#city-fade)" />
           </mask>
+          <linearGradient
+            id="scan-light"
+            gradientUnits="userSpaceOnUse"
+            x2="1200"
+          >
+            <stop stopColor="#007aff" stopOpacity="0" />
+            <stop offset=".23" stopColor="#2faaff" />
+            <stop offset=".5" stopColor="#dbffff" />
+            <stop offset=".77" stopColor="#2faaff" />
+            <stop offset="1" stopColor="#007aff" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="scan-trail" x2="0" y2="1">
+            <stop stopColor="#23beff" stopOpacity=".4" />
+            <stop offset="1" stopColor="#1669ff" stopOpacity="0" />
+          </linearGradient>
+          <pattern
+            id="scan-grid"
+            width="32"
+            height="32"
+            patternUnits="userSpaceOnUse"
+          >
+            <path
+              d="M32 0H0V32"
+              fill="none"
+              stroke="#62dcff"
+              strokeOpacity=".6"
+            />
+          </pattern>
+          <clipPath id="scan-area">
+            <rect width="1200" height="246" />
+          </clipPath>
         </defs>
-        <g mask="url(#city-mask)">
+        <g mask="url(#city-mask)" className="cityscape">
           {Array.from({ length: 120 }, (_, i) => {
             const h = 14 + ((i * 47) % 37) + 32 * Math.cos(i * 0.05) ** 2
             return (
@@ -224,8 +257,32 @@ function FlightPath({ paused }: { paused: boolean }) {
             strokeWidth="4"
           />
         </g>
+        <g clipPath="url(#scan-area)" mask="url(#city-mask)">
+          <g className="city-scan">
+            <rect width="1200" height="104" fill="url(#scan-trail)" />
+            <rect width="1200" height="64" fill="url(#scan-grid)" />
+            <path
+              d="M0 0H1200"
+              stroke="url(#scan-light)"
+              strokeWidth="2.5"
+              className="beacon"
+            />
+          </g>
+        </g>
         {[300, 900].map((x) => (
-          <g key={x}>
+          <g
+            key={x}
+            className={x === 300 ? 'route-pin' : 'route-pin destination'}
+          >
+            <circle
+              className="route-ping"
+              cx={x}
+              cy="124"
+              r="12"
+              stroke="#6de5ff"
+              fill="none"
+              vectorEffect="non-scaling-stroke"
+            />
             <path
               d={'M' + x + ' 124V252'}
               stroke="#68c7ff"
@@ -241,7 +298,18 @@ function FlightPath({ paused }: { paused: boolean }) {
           fill="none"
           stroke="#50a6ff"
           strokeWidth="2.2"
+          className="route-guide"
           strokeDasharray="6 8"
+        />
+        <path
+          className="route-echo beacon"
+          d={path}
+          fill="none"
+          pathLength="1"
+          stroke="#acfbff"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeDasharray=".16 1"
         />
         <motion.path
           d={path}
@@ -289,12 +357,13 @@ export function Experience({
   return (
     <section id="experience">
       <div className="wrap">
-        <div className="journey-heading">
+        <div className="journey-heading" data-enter>
+          <div className="journey-horizon" aria-hidden="true" />
           <h2>{title}</h2>
           <p>{introduction}</p>
         </div>
         <FlightPath paused={paused} />
-        <ol className="career">
+        <ol className="career" data-enter>
           {profile.experience
             .slice()
             .reverse()

@@ -175,3 +175,221 @@ section#experience {
     font-size: 16px;
   }
 }
+
+/* About to Experience. Only the entrance uses these layers. */
+.journey-horizon,
+.city-scan,
+.route-echo,
+.route-ping {
+  opacity: 0;
+  pointer-events: none;
+}
+.journey-horizon {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: clamp(150px, 22vw, 320px);
+  background: radial-gradient(
+    ellipse 52% 100% at 50% 0,
+    #137dff66,
+    #0856df25 45%,
+    transparent 90%
+  );
+}
+.journey-horizon::before {
+  content: '';
+  display: block;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #298aff 24%,
+    #b8faff,
+    #298aff 76%,
+    transparent
+  );
+  box-shadow: 0 0 16px #009dff;
+}
+.journey-heading :is(h2, p) {
+  position: relative;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  main[data-animate='true'] #experience {
+    .journey-heading.is-arriving {
+      .journey-horizon {
+        animation: horizon-open 1.35s ease-out;
+      }
+      h2 {
+        animation: journey-title 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.12s
+          backwards;
+      }
+      p {
+        animation: journey-rise 0.72s ease-out 0.27s backwards;
+      }
+    }
+    .flight-stage.is-arriving {
+      .city-scan {
+        animation: skyline-sweep 1.28s cubic-bezier(0.45, 0, 0.28, 1) both;
+      }
+      .cityscape {
+        animation: city-build 1.28s cubic-bezier(0.45, 0, 0.28, 1) backwards;
+      }
+      .canal-house {
+        animation: journey-rise 0.62s cubic-bezier(0.2, 0.75, 0.2, 1) backwards;
+      }
+      .control-tower {
+        animation: journey-rise 0.87s cubic-bezier(0.2, 0.75, 0.2, 1) 0.3s
+          backwards;
+      }
+      .route-guide {
+        animation: route-connect 0.92s ease-in-out 0.48s backwards;
+      }
+      .route-echo {
+        animation: route-illuminate 0.92s ease-in-out 0.48s;
+      }
+      .route-pin {
+        animation: journey-rise 0.46s ease-out 0.4s backwards;
+      }
+      .route-ping {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: beacon-wave 0.78s ease-out 0.48s;
+      }
+      .destination {
+        animation-delay: 1.09s;
+        .route-ping {
+          animation-delay: 1.17s;
+        }
+      }
+    }
+    .career.is-arriving {
+      &::before {
+        animation: runway-open 0.72s ease-out backwards;
+      }
+      li {
+        animation: journey-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.26s
+          backwards;
+      }
+      li:last-child {
+        animation-delay: 0.57s;
+      }
+    }
+  }
+}
+
+@keyframes horizon-open {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.01);
+  }
+  24% {
+    opacity: 1;
+  }
+  70% {
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes journey-title {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+    clip-path: inset(0 50%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(-8% 0);
+  }
+}
+@keyframes journey-rise {
+  from {
+    opacity: 0;
+    translate: 0 30px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes skyline-sweep {
+  0% {
+    opacity: 0;
+    transform: translateY(244px);
+  }
+  17%,
+  58% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+@keyframes city-build {
+  from {
+    clip-path: inset(97% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes route-connect {
+  from {
+    clip-path: inset(0 75% 0 0);
+  }
+  to {
+    clip-path: inset(0 24% 0 0);
+  }
+}
+@keyframes route-illuminate {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 0.16;
+  }
+  22%,
+  78% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -1;
+  }
+}
+@keyframes beacon-wave {
+  from {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: scale(3.5);
+    opacity: 0;
+  }
+}
+@keyframes runway-open {
+  from {
+    opacity: 0;
+    scale: 0.03 1;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@media (max-width: 760px) {
+  .career::before {
+    transform-origin: top;
+  }
+  @keyframes runway-open {
+    from {
+      opacity: 0;
+      scale: 1 0.03;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+}

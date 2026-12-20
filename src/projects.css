@@ -184,10 +184,16 @@ section#projects {
   .project-slide[data-active='true'] .slide-art {
     animation: focus-in 0.75s ease-out;
   }
-  .showcase[data-visible='true'] [data-active='true'] .load-ring {
+  main[data-animate='true']
+    .showcase[data-visible='true']
+    [data-active='true']
+    .load-ring {
     animation: load-ring 1.4s ease-out both;
   }
-  .showcase[data-visible='true'] [data-active='true'] .load-tip {
+  main[data-animate='true']
+    .showcase[data-visible='true']
+    [data-active='true']
+    .load-tip {
     animation: focus-in 0.35s 1.15s both;
   }
 }
@@ -273,5 +279,90 @@ section#projects {
   }
   .slide-copy p {
     font-size: 15px;
+  }
+}
+
+.project-shutter {
+  display: none;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  main[data-animate='true'] {
+    .projects-heading.is-arriving h2 {
+      position: relative;
+      animation: project-type 0.55s steps(9) backwards;
+    }
+    .projects-heading.is-arriving h2::before {
+      content: '';
+      position: absolute;
+      inset: 12% auto 6% 0;
+      width: 3px;
+      background: #75e7ff;
+      opacity: 0;
+      animation: project-caret 0.55s steps(9);
+    }
+    .projects-heading.is-arriving .slide-controls {
+      animation: controls-online 0.55s ease-out 0.16s backwards;
+    }
+    .showcase.is-arriving {
+      position: relative;
+      animation: console-open 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .showcase.is-arriving .project-shutter {
+      display: flex;
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .showcase:focus-within .project-shutter {
+      visibility: hidden;
+    }
+    .project-shutter span {
+      flex: 1;
+      margin-right: -1px;
+      border-top: 2px solid #68daff;
+      background: linear-gradient(#165ebe, #0b295b 9%, #08152d 35%);
+      transform: translateY(101%);
+      animation: project-unpack 0.68s cubic-bezier(0.65, 0, 0.2, 1) backwards;
+    }
+  }
+}
+@keyframes project-type {
+  from {
+    clip-path: inset(-5% calc(100% - 3px) -5% 0);
+  }
+  to {
+    clip-path: inset(-5% -3px -5% 0);
+  }
+}
+@keyframes project-caret {
+  0% {
+    opacity: 1;
+    left: 0;
+  }
+  100% {
+    opacity: 1;
+    left: 100%;
+  }
+}
+@keyframes controls-online {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+@keyframes console-open {
+  from {
+    opacity: 0.3;
+    transform: perspective(1300px) rotateX(-8deg) scale(0.93);
+  }
+}
+@keyframes project-unpack {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(101%);
   }
 }

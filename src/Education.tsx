@@ -164,7 +164,7 @@ function StudyGraphic({ chip, paused }: { chip: boolean; paused: boolean }) {
           <stop offset="1" stopColor="#0a235c" />
         </radialGradient>
       </defs>
-      <g fill="none" stroke="#2e63aa">
+      <g className="study-dial" fill="none" stroke="#2e63aa">
         <circle r="232" strokeDasharray="2 8" opacity=".8" />
         <circle r="214" opacity=".3" />
         <circle r="142" strokeDasharray="1 9" opacity=".7" />
@@ -211,7 +211,16 @@ function StudyGraphic({ chip, paused }: { chip: boolean; paused: boolean }) {
         <circle r="47" fill="none" stroke="#6bdeff" strokeOpacity=".33" />
       </motion.g>
       {tracks.map(({ atom, chip: square, color }, i) => (
-        <g key={color} stroke={color} fill="none" strokeWidth="1.6">
+        <g
+          key={color}
+          className="study-orbit"
+          style={
+            { '--start-angle': 180 - i * 60 + 'deg' } as React.CSSProperties
+          }
+          stroke={color}
+          fill="none"
+          strokeWidth="1.6"
+        >
           <motion.path
             id={'orbit-' + i}
             initial={false}
@@ -285,9 +294,11 @@ export function Education({ language, title, paused }: EducationProps) {
     <section id="education" ref={section}>
       <div className="wrap study-layout">
         <div>
-          <h2>{title}</h2>
-          <p className="study-intro">{t.intro}</p>
-          <ol className="study-timeline">
+          <div className="study-heading" data-enter>
+            <h2>{title}</h2>
+            <p className="study-intro">{t.intro}</p>
+          </div>
+          <ol className="study-timeline" data-enter>
             {profile.education.map((item) => {
               const Icon = item === degree ? Cpu : Atom
               return (
@@ -305,9 +316,7 @@ export function Education({ language, title, paused }: EducationProps) {
                       <strong>{item.title[language]}</strong>
                       <span className="study-school">
                         {item.org}
-                        {item === school && (
-                          <span>{t.secondary}</span>
-                        )}
+                        {item === school && <span>{t.secondary}</span>}
                       </span>
                       <span className="study-details">
                         {item === degree && (
@@ -322,7 +331,7 @@ export function Education({ language, title, paused }: EducationProps) {
             })}
           </ol>
         </div>
-        <div className="study-visual">
+        <div className="study-visual" data-enter="center">
           <StudyGraphic chip={selected === degree} paused={paused} />
         </div>
       </div>

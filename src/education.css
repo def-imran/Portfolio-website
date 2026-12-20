@@ -234,3 +234,87 @@ section#education {
     font-size: 18px;
   }
 }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  main[data-animate='true'] #education {
+    .study-heading.is-arriving {
+      animation: study-focus 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .study-timeline.is-arriving {
+      li:first-child::before {
+        transform-origin: bottom;
+        animation: study-connect 0.58s ease-in-out 0.18s backwards;
+      }
+      button {
+        animation: study-focus 0.72s ease-out backwards;
+      }
+      li:first-child button {
+        animation-delay: 0.34s;
+      }
+    }
+    .study-visual.is-arriving {
+      .study-dial,
+      .study-orbit {
+        transform-origin: center;
+        transform-box: fill-box;
+      }
+      .study-dial {
+        animation: dial-lock 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .study-orbit {
+        animation: orbit-spread 1.32s cubic-bezier(0.3, 0.04, 0.13, 1) backwards;
+      }
+      .science-notes {
+        animation: study-focus 0.55s ease-out 0.62s backwards;
+      }
+      .atom-halo {
+        animation: core-ignite 1.1s ease-out;
+      }
+    }
+  }
+}
+@keyframes study-focus {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+}
+@keyframes study-connect {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes dial-lock {
+  from {
+    opacity: 0;
+    transform: scale(1.25) rotate(-65deg);
+  }
+}
+@keyframes orbit-spread {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--start-angle)) scale(0.12);
+  }
+  24% {
+    opacity: 1;
+    transform: rotate(var(--start-angle)) scale(0.8);
+  }
+  78% {
+    transform: rotate(-4deg) scale(1.025);
+  }
+  100% {
+    transform: rotate(0) scale(1);
+  }
+}
+@keyframes core-ignite {
+  0% {
+    opacity: 0;
+  }
+  36% {
+    transform: scale(1.85);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1);
+  }
+}

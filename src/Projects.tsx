@@ -173,7 +173,7 @@ export function Projects({
       }}
     >
       <div className="wrap">
-        <div className="projects-heading">
+        <div className="projects-heading" data-enter>
           <h2>{title}</h2>
           {count > 1 && (
             <div className="slide-controls">
@@ -207,6 +207,7 @@ export function Projects({
         </div>
         <div
           className="showcase"
+          data-enter
           data-visible={visible}
           onTouchStart={(e) => {
             const point = e.touches[0]
@@ -228,6 +229,11 @@ export function Projects({
             if (e.pointerType === 'mouse') setPlaying(false)
           }}
         >
+          <div className="project-shutter" aria-hidden="true">
+            {Array.from({ length: 12 }, (_, i) => (
+              <span key={i} style={{ animationDelay: i * 32 + 'ms' }} />
+            ))}
+          </div>
           {projects.map((project, i) => (
             <article
               key={project.github}

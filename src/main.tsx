@@ -25,6 +25,7 @@ import { Projects } from './Projects'
 import { About } from './About'
 import { Experience } from './Experience'
 import { Education } from './Education'
+import { useSectionEntrances } from './useSectionEntrances'
 import { SectionRoute, sectionIds as ids } from './SectionRoute'
 
 const copy = {
@@ -72,6 +73,7 @@ function App() {
   const [paused, setPaused] = useState<boolean | null>(null)
   const reduced = useReducedMotion()
   const stopped = paused ?? !!reduced
+  const main = useSectionEntrances()
   const route = useRef<HTMLElement>(null)
   const languageButton = useRef<HTMLButtonElement>(null)
   const navigationButton = useRef<HTMLButtonElement>(null)
@@ -253,7 +255,7 @@ function App() {
         title={t.route}
         active={active}
       />
-      <main>
+      <main ref={main} data-animate={!stopped}>
         <section id="home">
           <div className="hero-scene">
             <Globe paused={stopped} />
