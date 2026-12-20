@@ -63,8 +63,19 @@ header > .wrap {
   height: calc(var(--bar) - 1px);
 }
 .brand {
-  font: 700 21px var(--head);
-  letter-spacing: -0.05em;
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+}
+@media (min-width: 941px) {
+  header > .wrap {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+  header > .wrap > :last-child {
+    justify-self: end;
+  }
 }
 #navigation {
   display: flex;
@@ -502,10 +513,6 @@ footer {
       linear-gradient(105deg, #040916aa, transparent 88%),
       linear-gradient(180deg, #04091666, #040916a6 42%, #04091622 74%, #040916e6);
   }
-  .brand {
-    font-size: 18px;
-    gap: 7px;
-  }
   .brand img {
     width: 28px;
   }
@@ -539,9 +546,6 @@ footer {
   .btn {
     font-size: 12px;
     gap: 4px;
-  }
-  .brand {
-    font-size: 16px;
   }
   .language svg:first-child {
     display: none;

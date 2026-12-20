@@ -17,7 +17,7 @@ section#experience {
 }
 .journey-heading {
   text-align: center;
-  margin: 0 auto clamp(48px, 5vw, 80px);
+  margin: 0 auto clamp(24px, 2.5vw, 44px);
   text-wrap: balance;
 }
 .journey-heading p {
@@ -33,11 +33,30 @@ section#experience {
 .skyline .beacon {
   filter: drop-shadow(0 0 5px #1c99ff);
 }
-.skyline .jet path {
-  transform: scale(0.8);
+.station-label {
+  font: 500 17px var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
-.skyline .jet {
-  filter: drop-shadow(0 0 5px #0f9eff) drop-shadow(0 0 15px #0066ff);
+.commuter-train {
+  transform: translateX(464px);
+  filter: drop-shadow(0 0 7px #007bff66);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .commuter-train {
+    animation: rail-journey 18s linear -5s infinite;
+  }
+  .rail-stage[data-static='true'] .commuter-train {
+    animation-play-state: paused;
+  }
+}
+@keyframes rail-journey {
+  from {
+    transform: translateX(-280px);
+  }
+  to {
+    transform: translateX(1200px);
+  }
 }
 .career {
   position: relative;
@@ -127,8 +146,9 @@ section#experience {
     width: 130%;
     margin-left: -15%;
   }
-  .skyline .jet path {
-    transform: scale(1.04);
+  .station-label {
+    font-size: 30px;
+    letter-spacing: 0.04em;
   }
   .career {
     text-align: left;
@@ -227,7 +247,7 @@ section#experience {
         animation: journey-rise 0.72s ease-out 0.27s backwards;
       }
     }
-    .flight-stage.is-arriving {
+    .rail-stage.is-arriving {
       .city-scan {
         animation: skyline-sweep 1.28s cubic-bezier(0.45, 0, 0.28, 1) both;
       }
@@ -242,7 +262,10 @@ section#experience {
           backwards;
       }
       .route-guide {
-        animation: route-connect 0.92s ease-in-out 0.48s backwards;
+        animation: route-connect 0.82s ease-out 0.32s backwards;
+      }
+      .train-entrance {
+        animation: train-appear 0.46s ease-out 0.68s backwards;
       }
       .route-echo {
         animation: route-illuminate 0.92s ease-in-out 0.48s;
@@ -330,7 +353,7 @@ section#experience {
 }
 @keyframes city-build {
   from {
-    clip-path: inset(97% 0 0);
+    clip-path: inset(75% 0 0);
   }
   to {
     clip-path: inset(0);
@@ -338,10 +361,15 @@ section#experience {
 }
 @keyframes route-connect {
   from {
-    clip-path: inset(0 75% 0 0);
+    clip-path: inset(0 100% 0 0);
   }
   to {
-    clip-path: inset(0 24% 0 0);
+    clip-path: inset(0);
+  }
+}
+@keyframes train-appear {
+  from {
+    opacity: 0;
   }
 }
 @keyframes route-illuminate {

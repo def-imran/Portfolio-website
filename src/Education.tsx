@@ -10,12 +10,12 @@ type EducationProps = { language: Language; title: string; paused: boolean }
 const text = {
   nl: {
     intro:
-      'Op de havo wilde ik begrijpen hoe de natuur werkt. Bij HBO-ICT stel ik diezelfde vraag over computers en netwerken.',
+      'Techniek heeft me altijd geboeid. Ik analyseer graag hoe systemen werken en wat er beter kan.',
     secondary: 'Middelbare school',
   },
   en: {
     intro:
-      'At school, I wanted to understand how the natural world works. In my HBO-ICT degree, I ask the same question about computers and networks.',
+      'I’ve always been drawn to technology. I enjoy analysing how systems work and finding ways to improve them.',
     secondary: 'High school',
   },
 }

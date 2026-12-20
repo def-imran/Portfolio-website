@@ -185,12 +185,12 @@ function App() {
       <header>
         <div className="wrap flex items-center justify-between">
           <a
-            className="brand flex items-center gap-2.5"
+            className="brand"
             href="#home"
+            aria-label={t.nav[0]}
             onClick={() => setMenu(null)}
           >
             <img width="34" height="30" src="/mark.svg" alt="" />
-            {profile.name}
           </a>
           <nav id="navigation" className={menu === 'navigation' ? 'open' : ''}>
             {ids.map((id, i) => (

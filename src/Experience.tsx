@@ -1,11 +1,5 @@
-import { useEffect, useRef } from 'react'
-import {
-  motion,
-  useReducedMotion,
-  useInView,
-  useMotionValue,
-  useTransform,
-} from 'motion/react'
+import { useRef } from 'react'
+import { useInView } from 'motion/react'
 import { MapPin, Plane, Store } from 'lucide-react'
 import profile from './profile.json'
 import './experience.css'
@@ -133,50 +127,73 @@ function Airport() {
   )
 }
 
-function FlightPath({ paused }: { paused: boolean }) {
-  const scene = useRef<HTMLDivElement>(null)
-  const reduced = useReducedMotion()
-  const inView = useInView(scene)
-  const position = useMotionValue(0)
-  const visibility = useTransform(position, [0, 0.06, 0.94, 1], [0, 1, 1, 0])
-  const trail = useTransform(position, [0.9, 1], [1, 0])
-
-  useEffect(() => {
-    if (paused || reduced || !inView) return
-    const flightMs = 12000
-    const start = performance.now() - position.get() * flightMs
-    let frame = 0
-    function fly(now: number) {
-      position.set((Math.max(0, now - start) % flightMs) / flightMs)
-      frame = requestAnimationFrame(fly)
-    }
-    frame = requestAnimationFrame(fly)
-    return () => cancelAnimationFrame(frame)
-  }, [inView, paused, reduced, position])
-  // Point and tangent of the route's quadratic curve in the SVG viewBox.
-  const aircraft = useTransform(position, (t) => {
-    const y = 124 - 400 * t * (1 - t)
-    const angle = (Math.atan2(800 * t - 400, 600) * 180) / Math.PI
-    return (
-      'translate(' +
-      (300 + 600 * t) +
-      'px, ' +
-      y +
-      'px) rotate(' +
-      angle +
-      'deg)'
-    )
-  })
-  const still = reduced || (paused && position.get() === 0)
-  const path = 'M300 124 Q600 -76 900 124'
+function Train() {
   return (
-    <div ref={scene} className="flight-stage" data-enter>
-      <svg
-        className="skyline"
+    <g className="train-entrance" transform="translate(0 257)">
+      <g className="commuter-train" strokeLinejoin="round">
+        <path d="M22 30H251" stroke="#092757" strokeWidth="7" />
+        {[27, 80, 107, 165, 192, 245].map((x) => (
+          <circle
+            key={x}
+            cx={x}
+            cy="32"
+            r="4"
+            fill="#05122e"
+            stroke="#6bafff"
+            strokeWidth="2"
+          />
+        ))}
+        <path
+          d="M0 26Q3 16 19 5Q25 1 36 1H235Q244 1 251 6Q268 17 272 26L266 30H6Z"
+          fill="url(#train-shell)"
+          stroke="#bceaff"
+          strokeWidth="1.5"
+        />
+        <path d="M4 23H268L271 26L265 29H7Z" fill="#1155ce" />
+        <path
+          d="M9 17Q21 5 30 5H35L28 17ZM263 17Q251 5 242 5H237L244 17Z"
+          fill="#0b2e61"
+        />
+        {[38, 114, 190].map((x) => (
+          <g key={x} transform={'translate(' + x + ' 0)'}>
+            <rect y="6" width="12" height="22" rx="2" fill="#1551b1" />
+            <path d="M6 7V27" stroke="#8ac4fa" />
+            <rect x="16" y="6" width="39" height="12" rx="2" fill="#06224f" />
+            <path
+              d="M18 11H54"
+              stroke="#72dfff"
+              strokeWidth="6"
+              strokeDasharray="7 2"
+            />
+          </g>
+        ))}
+        <path d="M103 1V30M179 1V30" stroke="#081e42" strokeWidth="5" />
+        <path d="M99 2V29M175 2V29" stroke="#2d6dc4" strokeWidth="2" />
+        <path d="M271 24L346 18V32L271 27Z" fill="url(#headlight)" />
+        <path d="M3 23H10" stroke="#ff928f" strokeWidth="3" />
+        <path
+          d="M262 23H270"
+          stroke="white"
+          strokeWidth="4"
+          className="beacon"
+        />
+      </g>
+    </g>
+  )
+}
 
-        viewBox="0 0 1200 252"
-        aria-hidden="true"
-      >
+function RailJourney({ paused }: { paused: boolean }) {
+  const scene = useRef<HTMLDivElement>(null)
+  const inView = useInView(scene)
+  const path = 'M0 294H1200'
+  return (
+    <div
+      ref={scene}
+      className="rail-stage"
+      data-enter
+      data-static={paused || !inView}
+    >
+      <svg className="skyline" viewBox="0 0 1200 326" aria-hidden="true">
         <defs>
           <linearGradient id="facade" x2="0" y2="1">
             <stop stopColor="#0d3369" />
@@ -197,8 +214,23 @@ function FlightPath({ paused }: { paused: boolean }) {
             <stop offset=".91" stopColor="white" />
             <stop offset="1" stopColor="white" stopOpacity="0" />
           </linearGradient>
-          <mask id="city-mask">
-            <rect width="1200" height="252" fill="url(#city-fade)" />
+          <linearGradient id="train-shell" x2="0" y2="1">
+            <stop stopColor="#edfbff" />
+            <stop offset="1" stopColor="#62baff" />
+          </linearGradient>
+          <linearGradient id="headlight">
+            <stop stopColor="#a4ebff" stopOpacity=".76" />
+            <stop offset="1" stopColor="#65c8ff" stopOpacity="0" />
+          </linearGradient>
+          <mask
+            id="city-mask"
+            maskUnits="userSpaceOnUse"
+            x="0"
+            y="0"
+            width="1200"
+            height="326"
+          >
+            <rect width="1200" height="326" fill="url(#city-fade)" />
           </mask>
           <linearGradient
             id="scan-light"
@@ -284,58 +316,59 @@ function FlightPath({ paused }: { paused: boolean }) {
               vectorEffect="non-scaling-stroke"
             />
             <path
-              d={'M' + x + ' 124V252'}
+              d={'M' + x + ' 124V326'}
               stroke="#68c7ff"
               strokeWidth="1.5"
               strokeDasharray="3 5"
             />
             <circle cx={x} cy="124" r="12" stroke="#4aaafa" fill="#07397d" />
             <circle cx={x} cy="124" r="5" fill="#cdf6ff" className="beacon" />
+            <text
+              className="station-label"
+              textAnchor="middle"
+              x={x}
+                y="46"
+              fill="#87caff"
+            >
+              {x === 300 ? 'Amsterdam' : 'Schiphol'}
+            </text>
+            <path
+                d={'M' + x + ' 61V112'}
+              stroke="#68c7ff"
+              strokeDasharray="3 5"
+            />
           </g>
         ))}
-        <path
-          d={path}
-          fill="none"
-          stroke="#50a6ff"
-          strokeWidth="2.2"
-          className="route-guide"
-          strokeDasharray="6 8"
-        />
-        <path
-          className="route-echo beacon"
-          d={path}
-          fill="none"
-          pathLength="1"
-          stroke="#acfbff"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeDasharray=".16 1"
-        />
-        <motion.path
-          d={path}
-          fill="none"
-          stroke="#75dcff"
-          strokeWidth="2.4"
-          className="beacon"
-          style={{
-            pathLength: still ? 0.5 : position,
-            opacity: still ? 1 : trail,
-          }}
-        />
-        <motion.g
-          style={{
-            opacity: still ? 1 : visibility,
-            transform: still ? 'translate(600px, 24px)' : aircraft,
-            transformOrigin: '0px 0px',
-          }}
-          className="jet"
-        >
+        <g mask="url(#city-mask)">
+          <g className="route-guide">
+            <path d="M0 301H1200" stroke="#143360" strokeWidth="11" />
+            <path
+              d="M0 300H1200"
+              stroke="#427dc2"
+              strokeDasharray="3 10"
+              strokeWidth="4"
+            />
+            <path d={path} stroke="#5bbbff" strokeWidth="2" />
+            {Array.from({ length: 12 }, (_, i) => (
+              <path
+                key={i}
+                transform={'translate(' + (50 + i * 100) + ' 306)'}
+                d="M-17 0H17L6 10V20H-6V10Z"
+                fill="#123565"
+              />
+            ))}
+          </g>
           <path
-            d="M32 0Q31 -4 20 -4H7L-10 -25H-15L-7 -4H-21L-28 -12H-31L-28 0L-31 12H-28L-21 4H-7L-15 25H-10L7 4H20Q31 4 32 0Z"
-            fill="#e1f7ff"
+            className="route-echo beacon"
+            d={path}
+            pathLength="1"
+            stroke="#acfbff"
+            strokeWidth="3"
+            strokeLinecap="round"
+            strokeDasharray=".16 1"
           />
-          <path d="M-25 0H27" stroke="#79caff" strokeWidth="2" />
-        </motion.g>
+          <Train />
+        </g>
       </svg>
     </div>
   )
@@ -362,7 +395,7 @@ export function Experience({
           <h2>{title}</h2>
           <p>{introduction}</p>
         </div>
-        <FlightPath paused={paused} />
+        <RailJourney paused={paused} />
         <ol className="career" data-enter>
           {profile.experience
             .slice()

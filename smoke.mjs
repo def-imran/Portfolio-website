@@ -41,6 +41,11 @@ try {
       () => document.querySelector('.buttons').getAnimations().length === 0,
     )
     await page.screenshot({ path: '.test-output/hero' + width + '.png' })
+    assert.equal(await page.locator('.brand').innerText(), '')
+    assert.equal(
+      await page.locator('.brand').getAttribute('aria-label'),
+      'Home',
+    )
     const route = page.locator('.section-route')
     assert.equal(await route.locator('a').count(), 6)
     const activeStop = route.locator('[aria-current]')
@@ -74,6 +79,17 @@ try {
       await page.click('.language')
       await page.click('.options [lang=' + lang + ']')
       await page.waitForSelector('html[lang=' + lang + ']')
+      const schoolCopy = await page.locator('.study-timeline').innerText()
+      assert.match(
+        schoolCopy,
+        lang === 'en' ? /Propaedeutic certificate/ : /Propedeuse behaald/,
+      )
+      assert.match(
+        schoolCopy,
+        lang === 'en'
+          ? /VMBO-T.*HAVO diploma.*Nature & Technology.*electives/
+          : /vmbo-t.*havodiploma.*Natuur en Techniek.*keuzevakken/,
+      )
       assert(
         await page.evaluate(
           () => document.documentElement.scrollWidth === innerWidth,
@@ -114,7 +130,7 @@ try {
     assert.equal(await jobs.count(), 2)
     assert.match(await jobs.first().innerText(), /Action/)
     assert.match(await jobs.last().innerText(), /KLM/)
-    await page.waitForTimeout(300)
+    await page.waitForTimeout(1550)
     await page
       .locator('#experience')
       .screenshot({ path: '.test-output/jobs' + width + '.png' })
@@ -124,15 +140,15 @@ try {
       ),
     )
     if (width === 1440 || width === 320) {
-      const aircraft = page.locator('.jet')
-      const before = await aircraft.boundingBox()
+      const train = page.locator('.commuter-train')
+      const before = await train.boundingBox()
       await page.waitForTimeout(650)
-      const after = await aircraft.boundingBox()
+      const after = await train.boundingBox()
       assert(
         width === 320
           ? Math.abs(after.x - before.x) < 1
           : after.x > before.x + 30,
-        'Plane should fly without scrolling and stay still with reduced motion',
+        'Train should run without scrolling and stay still with reduced motion',
       )
     }
     if (width < 940) await page.click('.hamburger')
