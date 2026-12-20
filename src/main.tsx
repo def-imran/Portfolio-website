@@ -179,7 +179,11 @@ function App() {
   }, [menu])
 
   const cv = (
-    <a className="btn secondary" href="/Imran-El-Ouafi-CV.pdf" download>
+    <a
+      className="btn secondary"
+      href={import.meta.env.BASE_URL + 'Imran-El-Ouafi-CV.pdf'}
+      download
+    >
       <Download size={18} />
       {t.cv}
     </a>
@@ -197,7 +201,12 @@ function App() {
             aria-label={t.nav[0]}
             onClick={() => setMenu(null)}
           >
-            <img width="34" height="30" src="/mark.svg" alt="" />
+            <img
+              width="34"
+              height="30"
+              src={import.meta.env.BASE_URL + 'mark.svg'}
+              alt=""
+            />
           </a>
           <nav id="navigation" className={menu === 'navigation' ? 'open' : ''}>
             {ids.map((id, i) => (
