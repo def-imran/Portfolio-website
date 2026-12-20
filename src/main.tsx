@@ -25,8 +25,8 @@ import { Projects } from './Projects'
 import { About } from './About'
 import { Experience } from './Experience'
 import { Education } from './Education'
+import { SectionRoute, sectionIds as ids } from './SectionRoute'
 
-const ids = ['home', 'about', 'experience', 'projects', 'education', 'contact']
 const copy = {
   en: {
     nav: ['Home', 'About', 'Experience', 'Projects', 'Education', 'Contact'],
@@ -36,6 +36,7 @@ const copy = {
     more: 'Scroll to explore',
     about: 'About me',
     work: 'From the shop floor in Amsterdam to the Load & Performance team at Schiphol-Oost.',
+    route: 'Section progress',
     top: 'Back to top',
     language: 'Language',
     pause: 'Pause animation',
@@ -51,6 +52,7 @@ const copy = {
     more: 'Scroll verder',
     about: 'Over mij',
     work: 'Van de winkelvloer in Amsterdam naar het team Load & Performance op Schiphol-Oost.',
+    route: 'Voortgang per sectie',
     top: 'Naar boven',
     language: 'Taal',
     pause: 'Animatie pauzeren',
@@ -70,6 +72,7 @@ function App() {
   const [paused, setPaused] = useState<boolean | null>(null)
   const reduced = useReducedMotion()
   const stopped = paused ?? !!reduced
+  const route = useRef<HTMLElement>(null)
   const languageButton = useRef<HTMLButtonElement>(null)
   const navigationButton = useRef<HTMLButtonElement>(null)
   const t = copy[language]
@@ -104,20 +107,44 @@ function App() {
         )
         lastOffset = offset
       }
-      const bottom =
-        window.scrollY + window.innerHeight >=
-        document.documentElement.scrollHeight - 2
-      const current = sections
-        .filter(
-          (s) => s.getBoundingClientRect().top <= window.innerHeight * 0.32,
-        )
-        .pop()
-      setActive(bottom ? 'contact' : (current?.id ?? 'home'))
+      // The header and circuit share the same activation points. Contact
+      // can reach the bottom of the page before it reaches the trigger.
+      const end = document.documentElement.scrollHeight - height
+      const trigger = Math.max(height * 0.32, home.offsetTop + 1)
+      const stops = sections.map((section, index) =>
+        index === 0
+          ? 0
+          : Math.min(
+              end,
+              section.getBoundingClientRect().top + window.scrollY - trigger,
+            ),
+      )
+      const last = stops.length - 1
+      const current =
+        window.scrollY >= end - 2
+          ? last
+          : Math.max(0, stops.filter((y) => y <= window.scrollY).length - 1)
+      const fraction =
+        current === last
+          ? 0
+          : Math.max(
+              0,
+              (window.scrollY - stops[current]) /
+                (stops[current + 1] - stops[current]),
+            )
+      route.current?.style.setProperty(
+        '--route-progress',
+        String(current + fraction),
+      )
+      setActive(ids[current])
     }
+    const observer = new ResizeObserver(track)
+    sections.forEach((section) => observer.observe(section))
     track()
     window.addEventListener('scroll', track, { passive: true })
     window.addEventListener('resize', track)
     return () => {
+      observer.disconnect()
       window.removeEventListener('scroll', track)
       window.removeEventListener('resize', track)
     }
@@ -220,6 +247,12 @@ function App() {
           </div>
         </div>
       </header>
+      <SectionRoute
+        ref={route}
+        labels={t.nav}
+        title={t.route}
+        active={active}
+      />
       <main>
         <section id="home">
           <div className="hero-scene">

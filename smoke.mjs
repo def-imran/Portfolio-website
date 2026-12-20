@@ -41,6 +41,15 @@ try {
       () => document.querySelector('.buttons').getAnimations().length === 0,
     )
     await page.screenshot({ path: '.test-output/hero' + width + '.png' })
+    const route = page.locator('.section-route')
+    assert.equal(await route.locator('a').count(), 6)
+    const activeStop = route.locator('[aria-current]')
+    assert.equal(await activeStop.getAttribute('href'), '#home')
+    const progress = () =>
+      route.evaluate((el) =>
+        Number(el.style.getPropertyValue('--route-progress')),
+      )
+    assert.equal(await progress(), 0)
     // The panel travels faster than the hero, unless reduced motion is enabled.
     await page.evaluate(() => {
       const about = document.querySelector('#about')
@@ -50,6 +59,8 @@ try {
       })
     })
     await page.waitForTimeout(100)
+    const between = await progress()
+    assert(between > 0 && between < 1)
     const overlap = await page.evaluate(() => {
       const hero = document.querySelector('.hero-scene').getBoundingClientRect()
       const about = document.querySelector('#about').getBoundingClientRect()
@@ -125,12 +136,13 @@ try {
       )
     }
     if (width < 940) await page.click('.hamburger')
-    await page.click('nav [href="#projects"]')
+    await page.click('#navigation [href="#projects"]')
     await page.waitForTimeout(1250)
     assert.equal(
-      await page.getAttribute('nav [aria-current]', 'href'),
+      await page.getAttribute('#navigation [aria-current]', 'href'),
       '#projects',
     )
+    assert.equal(await activeStop.getAttribute('href'), '#projects')
     const currentProject = page.locator('.project-slide[data-active="true"]')
     const controls = page.locator('.slide-controls button')
     assert.equal(
@@ -215,7 +227,11 @@ try {
       ),
     )
     const contact = page.locator('#contact')
-    await contact.evaluate((el) => el.scrollIntoView({ behavior: 'instant' }))
+    await route.locator('a[href="#contact"]').click()
+    await route.locator('[aria-current][href="#contact"]').waitFor()
+    assert.equal(await progress(), 5)
+    assert.equal(await route.locator('[data-passed="true"]').count(), 5)
+    await page.mouse.move(width - 1, 0)
     assert.equal(await contact.locator('a[href^="mailto:"]').count(), 1)
     assert.equal(await contact.locator('a[href^="tel:"]').count(), 1)
     const [cv] = await Promise.all([
@@ -231,7 +247,11 @@ try {
       await page.evaluate(() => document.querySelector('#home').scrollLeft),
       0,
     )
-    assert.equal(await page.getAttribute('nav [aria-current]', 'href'), '#home')
+    assert.equal(
+      await page.getAttribute('#navigation [aria-current]', 'href'),
+      '#home',
+    )
+    assert.equal(await progress(), 0)
     if (width === 1440)
       await page.screenshot({ path: '.test-output/page.png', fullPage: true })
     await page.click('.language')

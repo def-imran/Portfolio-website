@@ -156,6 +156,7 @@ export function playGlobeIntro(map: HTMLCanvasElement, cities: Point[], routes: 
   reveal('.intro p', 1490, 12)
   reveal('.buttons', 1550, 10)
   reveal('.hero-base', 1550)
+  reveal('.section-route', 1550)
 
   const start = performance.now()
   const textScale = Math.min(1, (width - 40) / 320, height / 420)

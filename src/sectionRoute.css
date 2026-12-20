@@ -1,0 +1,156 @@
+.section-route {
+  --pin: 8px;
+  --route-progress: 0;
+  position: fixed;
+  z-index: 5;
+  top: calc(50% + var(--bar) / 2);
+  left: min(3.65vw, 66px);
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: min(42svh, 360px);
+  width: 44px;
+  pointer-events: none;
+}
+.route-stop {
+  position: relative;
+  flex: 1;
+}
+.route-stop:last-child {
+  flex: 0;
+}
+.route-wire {
+  --fill: clamp(0, var(--route-progress) - var(--step), 1);
+  position: absolute;
+  top: calc(var(--pin) / 2);
+  left: 50%;
+  width: 20px;
+  height: calc(100% - var(--pin));
+  transform: translateX(-50%);
+  fill: none;
+  stroke: #334866;
+  stroke-width: 1;
+  overflow: visible;
+}
+.route-stop:nth-child(even) .route-wire {
+  transform: translateX(-50%) scaleX(-1);
+}
+
+.route-fill {
+  stroke: #278fff;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--fill));
+  filter: drop-shadow(0 0 3px #187dff);
+}
+.route-signal {
+  stroke: #adf5ff;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 0.001 1;
+  stroke-dashoffset: calc(-1 * var(--fill));
+  filter: drop-shadow(0 0 4px #00c8ff);
+}
+.route-stop a {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 44px;
+  pointer-events: auto;
+  border-radius: 10px;
+}
+.route-dot {
+  width: var(--pin);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #587294;
+  background: #081328;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.route-stop a[data-passed='true'] .route-dot {
+  background: #248aff;
+  border-color: #248aff;
+}
+.route-stop a:is(:hover, :focus-visible) .route-dot {
+  border-color: #87eaff;
+}
+.route-stop a[aria-current] .route-dot {
+  background: #a4efff;
+  border-color: #7ddfff;
+  box-shadow:
+    0 0 0 2px #147aff,
+    0 0 12px #168cff;
+}
+.route-label {
+  position: absolute;
+  left: calc(100% + 8px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  padding: 8px 12px;
+  border: 1px solid #294c75;
+  background: #09162b;
+  box-shadow: 0 6px 20px #0006;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 550;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-5px);
+  transition:
+    opacity 0.16s,
+    transform 0.16s;
+}
+.route-label span {
+  color: #59bcff;
+  font: 500 11px var(--mono);
+}
+.route-stop a:focus-visible .route-label {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) {
+  .route-stop a:hover .route-label {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 1100px) {
+  .section-route {
+    left: 2.5vw;
+    width: min(44px, 5vw);
+  }
+}
+@media (max-width: 900px), (max-height: 560px) {
+  .section-route {
+    --pin: 7px;
+    left: min(2.6vw, 18px);
+    height: min(36svh, 255px);
+    width: min(5.2vw, 34px);
+  }
+  .route-stop a {
+    height: min(7svh, 44px);
+  }
+  .route-wire {
+    width: 12px;
+    stroke-width: 1.7;
+  }
+  .route-signal {
+    stroke-width: 5;
+  }
+}
+@media (max-width: 365px) {
+  .section-route {
+    left: 6px;
+    width: 12px;
+    --pin: 6px;
+  }
+}

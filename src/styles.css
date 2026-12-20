@@ -66,23 +66,23 @@ header > .wrap {
   font: 700 21px var(--head);
   letter-spacing: -0.05em;
 }
-nav {
+#navigation {
   display: flex;
   gap: clamp(20px, 2.4vw, 40px);
   font-size: 14px;
   font-weight: 500;
   color: #b5c1d8;
 }
-nav a {
+#navigation a {
   position: relative;
   padding: 10px 0;
 }
-nav a:hover,
-nav a[aria-current],
+#navigation a:hover,
+#navigation a[aria-current],
 footer a:hover {
   color: var(--blue);
 }
-nav a[aria-current]::after {
+#navigation a[aria-current]::after {
   content: '';
   position: absolute;
   inset: auto 0 0;
@@ -400,7 +400,7 @@ footer {
     width: 90%;
   }
 
-  nav {
+  #navigation {
     gap: 18px;
   }
   .intro p {
@@ -418,7 +418,7 @@ footer {
     display: block;
     padding: 6px;
   }
-  nav {
+  #navigation {
     display: none;
     position: absolute;
     top: 100%;
@@ -427,7 +427,7 @@ footer {
     background: #060e20;
     border-bottom: 1px solid var(--line);
   }
-  nav.open {
+  #navigation.open {
     display: flex;
     flex-direction: column;
     gap: 2px;
