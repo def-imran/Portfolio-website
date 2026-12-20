@@ -23,6 +23,7 @@ import './styles.css'
 import { Projects } from './Projects'
 import { About } from './About'
 import { Experience } from './Experience'
+import { Education } from './Education'
 
 const ids = ['home', 'about', 'experience', 'projects', 'education', 'contact']
 const copy = {
@@ -34,8 +35,6 @@ const copy = {
     more: 'Scroll to explore',
     about: 'About me',
     work: 'From the shop floor in Amsterdam to the Load & Performance team at Schiphol-Oost.',
-    education:
-      'I study HBO-ICT at the Amsterdam University of Applied Sciences, alongside my internship and personal projects.',
     top: 'Back to top',
     language: 'Language',
     pause: 'Pause animation',
@@ -52,8 +51,6 @@ const copy = {
     more: 'Scroll verder',
     about: 'Over mij',
     work: 'Van de winkelvloer in Amsterdam naar het team Load & Performance op Schiphol-Oost.',
-    education:
-      'Ik studeer HBO-ICT aan de Hogeschool van Amsterdam en combineer mijn opleiding met een stage en eigen projecten.',
     top: 'Naar boven',
     language: 'Taal',
     pause: 'Animatie pauzeren',
@@ -64,32 +61,6 @@ const copy = {
   },
 }
 type Language = keyof typeof copy
-
-function Education({ language }: { language: Language }) {
-  const t = copy[language]
-  return (
-    <section id="education">
-      <div className="wrap split">
-        <div>
-          <h2>{t.nav[4]}</h2>
-          <p>{t.education}</p>
-        </div>
-        <ol className="timeline">
-          {profile.education.map((item) => (
-            <li key={item.org}>
-              {item.date[language] && (
-                <span className="mono">{item.date[language]}</span>
-              )}
-              <h3>{item.title[language]}</h3>
-              <strong>{item.org}</strong>
-              <p>{item.detail[language]}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  )
-}
 
 function App() {
   const [language, setLanguage] = useState<Language>(() =>
@@ -111,6 +82,11 @@ function App() {
       ?.setAttribute('content', profile.intro[language])
   }, [language])
   useEffect(() => {
+    // React mounts the sections after the browser first looks for the URL fragment.
+    const initialSection = location.hash.slice(1)
+    if (ids.includes(initialSection) && window.scrollY === 0) {
+      document.getElementById(initialSection)?.scrollIntoView({ behavior: 'instant' })
+    }
     const sections = ids.map((id) => document.getElementById(id)!)
     const home = sections[0]
     let lastOffset = -1
@@ -298,7 +274,7 @@ function App() {
           paused={stopped}
         />
         <Projects language={language} title={t.nav[3]} />
-        <Education language={language} />
+        <Education language={language} title={t.nav[4]} paused={stopped} />
         <section id="contact" className="text-center">
           <div className="wrap">
             <h2>{t.contact}</h2>

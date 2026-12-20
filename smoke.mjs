@@ -175,6 +175,45 @@ try {
         () => document.documentElement.scrollWidth === innerWidth,
       ),
     )
+    const education = page.locator('#education')
+    await education.evaluate((el) => el.scrollIntoView({ behavior: 'instant' }))
+    const steps = education.locator('.study-timeline button')
+    assert.equal(await steps.count(), 2)
+    assert.match(await steps.first().innerText(), /Propedeuse behaald/)
+    assert.match(await steps.last().innerText(), /Natuur en Techniek/)
+    assert.match(await steps.last().innerText(), /Middelbare school/)
+    assert.match(await steps.last().innerText(), /Augustus 2020 .* juli 2025/)
+    await page.waitForTimeout(300)
+    assert.equal(await steps.last().getAttribute('aria-pressed'), 'true')
+    await education.screenshot({ path: '.test-output/atom' + width + '.png' })
+    const initialOrbit = await education.locator('#orbit-0').getAttribute('d')
+    const activeStep = education.locator('button[aria-pressed=true]')
+    if (width === 320) {
+      await page.waitForTimeout(7200)
+      assert.match(await activeStep.innerText(), /HAVO/)
+      await steps.first().click()
+    } else {
+      await education
+        .locator('li:first-child [aria-pressed=true]')
+        .waitFor({ timeout: 7800 })
+    }
+    await page.waitForTimeout(950)
+    assert.notEqual(
+      await education.locator('#orbit-0').getAttribute('d'),
+      initialOrbit,
+    )
+    assert.match(await activeStep.innerText(), /HBO-ICT/)
+    await education.screenshot({ path: '.test-output/cpu' + width + '.png' })
+    if (width === 320) await steps.last().click()
+    await education
+      .locator('li:last-child [aria-pressed=true]')
+      .waitFor({ timeout: 7000 })
+
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth === innerWidth,
+      ),
+    )
     await page.click('footer a')
     await page.waitForTimeout(1250)
     assert.equal(
