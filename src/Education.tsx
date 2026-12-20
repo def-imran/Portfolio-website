@@ -279,11 +279,7 @@ export function Education({ language, title, paused }: EducationProps) {
   const t = text[language]
 
   useEffect(() => {
-    if (!inView) {
-      setSelected(school)
-      return
-    }
-    if (paused || reduced) return
+    if (!inView || paused || reduced) return
     const timer = window.setTimeout(() => {
       setSelected(selected === school ? degree : school)
     }, 7000)

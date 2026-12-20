@@ -277,6 +277,55 @@ try {
     assert.equal(await progress(), 0)
     if (width === 1440)
       await page.screenshot({ path: '.test-output/page.png', fullPage: true })
+    // A second pass should show the content without replaying its entrance.
+    if (width === 1440 || width === 390) {
+      await page.evaluate(() => {
+        const about = document.querySelector('#about')
+        window.scrollBy({
+          top: about.getBoundingClientRect().top - innerHeight * 0.55,
+          behavior: 'instant',
+        })
+      })
+      await page.waitForTimeout(100)
+      assert.equal(
+        await page
+          .locator('#home')
+          .evaluate((el) => el.style.getPropertyValue('--hero-offset')),
+        '',
+      )
+      for (const selector of [
+        '.rail-stage',
+        '.showcase',
+        '.study-visual',
+        '.signal-art',
+      ]) {
+        const layer = page.locator(selector)
+        await layer.evaluate((el) =>
+          el.scrollIntoView({ behavior: 'instant', block: 'center' }),
+        )
+        await page.waitForTimeout(100)
+        assert(
+          await layer.evaluate((el) => el.classList.contains('has-entered')),
+        )
+        const replay = await layer.evaluate((el) =>
+          el
+            .getAnimations({ subtree: true })
+            .filter(
+              (a) =>
+                a.playState !== 'finished' &&
+                [
+                  'skyline-sweep',
+                  'project-unpack',
+                  'load-ring',
+                  'orbit-spread',
+                  'unfold-wing',
+                ].includes(a.animationName),
+            )
+            .map((a) => a.animationName),
+        )
+        assert.deepEqual(replay, [])
+      }
+    }
     await page.click('.language')
     await page.click('.options [lang=en]')
     console.log(width, 'passed')

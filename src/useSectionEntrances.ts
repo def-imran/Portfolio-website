@@ -1,34 +1,38 @@
 import { useEffect, useRef } from 'react'
 
-// Each layer enters separately so the artwork can start later than its
-// heading on narrow screens. Only scrolling back above a layer resets it.
-export function useSectionEntrances() {
+// Remember each layer for this page load, including across anchor jumps.
+export function useSectionEntrances(paused: boolean) {
   const main = useRef<HTMLElement>(null)
   useEffect(() => {
     const root = main.current
     if (!root) return
+    if (paused) {
+      root
+        .querySelectorAll('.is-arriving')
+        .forEach((el) => el.classList.remove('is-arriving'))
+    }
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          // Wait for the focal point of a large illustration. Keep it
-          // visible on the way back until it has fully left the screen.
+          if (!entry.isIntersecting) continue
+          // A short viewport might never fit half of the illustration.
           if (
             entry.target.getAttribute('data-enter') === 'center' &&
-            entry.isIntersecting &&
+            entry.boundingClientRect.height <= window.innerHeight * 2 &&
             entry.intersectionRatio < 0.5
           )
             continue
-          entry.target.classList.toggle('is-arriving', entry.isIntersecting)
+          observer.unobserve(entry.target)
+          entry.target.classList.add('has-entered')
+          if (!paused) entry.target.classList.add('is-arriving')
         }
       },
-      // Include the area above the viewport, even for direct anchor jumps.
-      {
-        rootMargin: document.documentElement.scrollHeight + 'px 0px 0px',
-        threshold: [0, 0.5],
-      },
+      { threshold: [0, 0.5] },
     )
-    root.querySelectorAll('[data-enter]').forEach((el) => observer.observe(el))
+    root
+      .querySelectorAll('[data-enter]:not(.has-entered)')
+      .forEach((el) => observer.observe(el))
     return () => observer.disconnect()
-  }, [])
+  }, [paused])
   return main
 }

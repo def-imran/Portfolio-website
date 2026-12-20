@@ -209,13 +209,13 @@ section#projects {
     animation: focus-in 0.75s ease-out;
   }
   main[data-animate='true']
-    .showcase[data-visible='true']
+    .showcase.is-arriving
     [data-active='true']
     .load-ring {
     animation: load-ring 1.4s ease-out both;
   }
   main[data-animate='true']
-    .showcase[data-visible='true']
+    .showcase.is-arriving
     [data-active='true']
     .load-tip {
     animation: focus-in 0.35s 1.15s both;

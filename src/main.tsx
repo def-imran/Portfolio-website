@@ -73,7 +73,7 @@ function App() {
   const [paused, setPaused] = useState<boolean | null>(null)
   const reduced = useReducedMotion()
   const stopped = paused ?? !!reduced
-  const main = useSectionEntrances()
+  const main = useSectionEntrances(stopped)
   const route = useRef<HTMLElement>(null)
   const languageButton = useRef<HTMLButtonElement>(null)
   const navigationButton = useRef<HTMLButtonElement>(null)
@@ -96,18 +96,25 @@ function App() {
     const sections = ids.map((id) => document.getElementById(id)!)
     const home = sections[0]
     let lastOffset = -1
+    let heroFinished = false
     function track() {
-      // Leave tall heroes fully scrollable before About starts covering them.
       const height = window.innerHeight
-      const visibleAbout = height - home.getBoundingClientRect().bottom
-      const offset = Math.max(0, Math.min(window.scrollY, visibleAbout, height))
-      if (offset !== lastOffset) {
-        home.style.setProperty('--hero-offset', offset * 0.62 + 'px')
-        home.style.setProperty(
-          '--hero-opacity',
-          String(1 - (0.68 * offset) / height),
-        )
-        lastOffset = offset
+      // Retire the overlap once the hero is covered or the user returns to the top.
+      if (!heroFinished) {
+        const bottom = home.getBoundingClientRect().bottom
+        const offset = Math.max(0, Math.min(window.scrollY, height - bottom))
+        if (bottom <= home.offsetTop + 1 || (lastOffset > 0 && offset === 0)) {
+          heroFinished = true
+          home.style.removeProperty('--hero-offset')
+          home.style.removeProperty('--hero-opacity')
+        } else if (offset !== lastOffset) {
+          home.style.setProperty('--hero-offset', offset * 0.62 + 'px')
+          home.style.setProperty(
+            '--hero-opacity',
+            String(1 - (0.68 * offset) / height),
+          )
+          lastOffset = offset
+        }
       }
       // The header and circuit share the same activation points. Contact
       // can reach the bottom of the page before it reaches the trigger.

@@ -165,7 +165,7 @@ footer a:hover {
   overflow-clip-margin: 48px;
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  main[data-animate='true'] [data-enter]:not(.is-arriving):not(:focus-within) {
+  main[data-animate='true'] [data-enter]:not(.has-entered):not(:focus-within) {
     opacity: 0;
   }
   .hero-scene {
