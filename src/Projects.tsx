@@ -9,6 +9,7 @@ import {
   UsersRound,
 } from 'lucide-react'
 import { projects } from './projectData'
+import { InfrastructureDiagram } from './InfrastructureDiagram'
 import './projects.css'
 
 type Language = 'nl' | 'en'
@@ -245,12 +246,7 @@ export function Projects({
                 {project.visual.kind === 'load' ? (
                   <LoadGauge users={project.visual.users} language={language} />
                 ) : (
-                  <img
-                    src={project.visual.src}
-                    loading="lazy"
-                    decoding="async"
-                    alt=""
-                  />
+                  <InfrastructureDiagram />
                 )}
               </div>
               <div className="slide-copy">

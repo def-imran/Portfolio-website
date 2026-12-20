@@ -1,5 +1,3 @@
-import voltora from '../assets/voltora-hero.png'
-
 type Translation = Record<'en' | 'nl', string>
 
 type Project = {
@@ -8,33 +6,33 @@ type Project = {
   description: Translation
   tools: string[]
   github: string
-  visual: { kind: 'load'; users: number } | { kind: 'image'; src: string }
+  visual: { kind: 'load'; users: number } | { kind: 'infrastructure' }
 }
 
 export const projects: Project[] = [
   {
-    title: { en: 'Black Friday Load Test', nl: 'Black Friday-loadtest' },
-    category: { en: 'Performance testing', nl: 'Performancetest' },
+    title: { en: 'Performance testing on GCP', nl: 'Performancetests op GCP' },
+    category: { en: 'Cloud infrastructure', nl: 'Cloudinfrastructuur' },
     description: {
-      en: 'What happens when 10,000 shoppers arrive at once? My Gatling simulation takes each virtual visitor from the homepage to a product page. I use GitHub Actions to run the test and save the report.',
-      nl: 'Wat gebeurt er als 10.000 bezoekers tegelijk een webshop openen? In mijn Gatling-simulatie gaat elke bezoeker via het productoverzicht naar een productpagina. Met GitHub Actions start ik de test en sla ik het rapport op.',
+      en: 'I set up a self-hosted GitHub Actions runner on Google Compute Engine to automate Gatling tests. My Black Friday scenario simulates 10,000 users arriving at once. Each run saves an HTML report with response times, throughput and error rates.',
+      nl: 'Op Google Compute Engine heb ik een eigen GitHub Actions-runner ingericht voor automatische Gatling-tests. Mijn Black Friday-scenario simuleert 10.000 gelijktijdige bezoekers. Elke test levert een HTML-rapport op met responstijden, requests per seconde en het foutpercentage.',
     },
-    tools: ['Gatling', 'Java', 'Maven', 'GitHub Actions'],
+    tools: ['Google Cloud', 'Gatling', 'Java', 'Maven', 'GitHub Actions'],
     github: 'https://github.com/def-imran/pf-test-demo-BL-friday',
     visual: { kind: 'load', users: 10000 },
   },
   {
-    title: { en: 'Voltora', nl: 'Voltora' },
+    title: { en: 'End-to-end DevSecOps', nl: 'End-to-end DevSecOps' },
     category: {
-      en: 'DevSecOps · In development',
-      nl: 'DevSecOps · In ontwikkeling',
+      en: 'Google Cloud · In progress',
+      nl: 'Google Cloud · In ontwikkeling',
     },
     description: {
-      en: 'Voltora is an electronics store I’m building as a test environment for DevSecOps. The React storefront talks to a Node.js API. Visitors can filter products, manage a cart and place a demo order.',
-      nl: 'Voltora is een elektronicawinkel die ik bouw als testomgeving voor DevSecOps. De React-frontend praat met een Node.js-API. Bezoekers kunnen producten filteren, hun winkelmandje beheren en een proefbestelling plaatsen.',
+      en: 'I’m building Google Cloud infrastructure with Terraform and a CI/CD pipeline to deploy Docker containers to Google Kubernetes Engine. I also design the network, configure security and run performance tests. An AI-generated storefront and API serve as the test application.',
+      nl: 'Met Terraform richt ik Google Cloud in. Ik bouw een CI/CD-pipeline die Docker-containers uitrolt op Google Kubernetes Engine. Ook het netwerk, de beveiliging en de performancetests verzorg ik zelf. Als testapplicatie gebruik ik een webshop en API die met AI zijn gegenereerd.',
     },
-    tools: ['React', 'Node.js', 'Express', 'Vite'],
+    tools: ['Terraform', 'Docker', 'GKE', 'GitHub Actions', 'Gatling'],
     github: 'https://github.com/def-imran/DevSecOps-PFProject',
-    visual: { kind: 'image', src: voltora },
+    visual: { kind: 'infrastructure' },
   },
 ]

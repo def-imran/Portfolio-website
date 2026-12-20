@@ -158,26 +158,33 @@ try {
       await currentProject.locator('a').getAttribute('href'),
       'https://github.com/def-imran/DevSecOps-PFProject',
     )
-    assert(
-      await currentProject
-        .locator('img')
-        .evaluate((img) => img.naturalWidth > 0),
+    assert.equal(
+      await currentProject.locator('h3').innerText(),
+      'End-to-end DevSecOps',
     )
+    assert.match(await currentProject.locator('p').innerText(), /met AI/)
+    assert.equal(await currentProject.locator('.infra-diagram text').count(), 4)
+    assert.equal(await currentProject.locator('img').count(), 0)
     await page
       .locator('#projects')
-      .screenshot({ path: '.test-output/store' + width + '.png' })
+      .screenshot({ path: '.test-output/infra' + width + '.png' })
     await page.keyboard.press('ArrowLeft')
-    assert(
-      await currentProject
-        .locator('h3')
-        .innerText()
-        .then((text) => text.includes('Black Friday')),
+    assert.equal(
+      await currentProject.locator('h3').innerText(),
+      'Performancetests op GCP',
+    )
+    assert.equal(
+      await currentProject.locator('.load-count').textContent(),
+      '10.000',
     )
     if (width === 1440) {
       await controls.nth(1).click()
-      await page.waitForSelector('.project-slide[data-active="true"] img', {
-        timeout: 11000,
-      })
+      await page.waitForSelector(
+        '.project-slide[data-active="true"] .infra-diagram',
+        {
+          timeout: 11000,
+        },
+      )
       await controls.nth(1).click()
     }
     await controls.first().click()

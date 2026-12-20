@@ -125,18 +125,42 @@ section#projects {
   background-size: 34px 34px;
   mask-image: radial-gradient(ellipse, black 30%, transparent 78%);
 }
-.slide-art img {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 78% center;
-  mask-image: linear-gradient(90deg, transparent, black 28%);
-}
+.infra-diagram,
 .load-gauge {
   position: relative;
   width: 100%;
   overflow: visible;
+}
+.infra-diagram text {
+  font: 500 20px var(--mono);
+}
+.infra-lock {
+  filter: drop-shadow(0 6px 16px #027eff99);
+}
+.infra-pulse {
+  filter: drop-shadow(0 0 5px #41cfff);
+}
+@media (prefers-reduced-motion: no-preference) {
+  main[data-animate='true']
+    .showcase[data-visible='true']
+    [data-active='true'] {
+    .infra-pulse {
+      animation: infra-flow 2.6s linear infinite;
+    }
+    .infra-lock {
+      animation: infra-float 3s ease-in-out infinite alternate;
+    }
+  }
+}
+@keyframes infra-flow {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes infra-float {
+  to {
+    transform: translateY(-12px);
+  }
 }
 .load-ring {
   filter: drop-shadow(0 0 9px #047dff);
@@ -233,9 +257,7 @@ section#projects {
     grid-area: 1/1;
     height: clamp(210px, 58vw, 350px);
   }
-  .slide-art img {
-    mask-image: linear-gradient(black 70%, transparent);
-  }
+  .infra-diagram,
   .load-gauge {
     position: absolute;
     width: auto;
