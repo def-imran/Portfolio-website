@@ -1,0 +1,50 @@
+@media screen and (max-width: 760px) {
+  /* Keep the moving strokes sharp without rasterizing a shadow per frame. */
+  .route-fill,
+  .route-signal,
+  .stack .signal,
+  .stack .pulse,
+  .stack-symbol,
+  .skyline .beacon,
+  .commuter-train,
+  .infra-pulse,
+  .load-ring,
+  .chip-code,
+  .signal-packet {
+    filter: none;
+  }
+  .plate path[filter],
+  .orbit-light,
+  .atom-halo {
+    display: none;
+  }
+  .is-scrolling main[data-animate='true'] .showcase [data-active='true'] .infra-pulse,
+  .is-scrolling main :is(.pulse, .electron, .chip-pulse, .signal-packet) {
+    animation-play-state: paused;
+  }
+  .project-shutter span:nth-child(even) {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  /* Reveal the city and the signal waves as groups on small screens. */
+  main[data-animate='true'] #experience .rail-stage.is-arriving
+    :is(.city-scan, .canal-house, .control-tower, .route-echo, .route-ping) {
+    animation: none;
+  }
+  main[data-animate='true'] #contact .signal-art.is-arriving {
+    .signal-strand {
+      animation: none;
+    }
+    .signal-lines {
+      animation: signal-converge 0.84s ease-out backwards;
+    }
+  }
+}
+@keyframes signal-converge {
+  from {
+    opacity: 0;
+    transform: scaleX(1.5);
+  }
+}

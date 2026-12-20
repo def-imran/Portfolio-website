@@ -189,8 +189,19 @@ export function Globe({ paused }: { paused: boolean }) {
     spark.width = spark.height = 16
     glow(spark.getContext('2d')!, 8, 8, 8, 1)
     let frame = 0,
-      last = 0
+      last = 0,
+      frozenAt = 0,
+      frozenDuration = 0
     function tick(time: number) {
+      frame = requestAnimationFrame(tick)
+      if (document.documentElement.classList.contains('is-scrolling')) {
+        frozenAt ||= time
+        return
+      }
+      if (frozenAt) {
+        frozenDuration += time - frozenAt
+        frozenAt = 0
+      }
       if (
         time - last > 33 &&
         (!intro?.isConnected || Number(intro.style.opacity || 1) < 1)
@@ -198,7 +209,7 @@ export function Globe({ paused }: { paused: boolean }) {
         ctx.clearRect(-500, -500, 1000, 1000)
         routes.forEach((route, i) => {
           const duration = 4200 + (i % 5) * 800
-          const progress = ((time * 0.765) / duration + i * 0.381) % 1
+          const progress = (((time - frozenDuration) * 0.765) / duration + i * 0.381) % 1
           const head = route(progress)
           const tail = route(Math.max(0, progress - 0.065))
           const line = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y)
@@ -214,7 +225,6 @@ export function Globe({ paused }: { paused: boolean }) {
         })
         last = time
       }
-      frame = requestAnimationFrame(tick)
     }
     const observer = new IntersectionObserver(([entry]) => {
       cancelAnimationFrame(frame)

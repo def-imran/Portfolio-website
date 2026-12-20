@@ -27,6 +27,7 @@ import { Experience as ExperienceSection } from './Experience'
 import { Education as EducationSection } from './Education'
 import { useSectionEntrances } from './useSectionEntrances'
 import { SectionRoute, sectionIds as ids } from './SectionRoute'
+import './mobile.css'
 
 // Moving the navigation highlight shouldn't recreate the SVG scenes.
 const About = memo(AboutSection)
@@ -109,6 +110,19 @@ function App() {
       heroBottom = 0
     let stops: number[] = []
     let currentIndex = -1
+    const mobile = window.matchMedia('(max-width: 760px)')
+    let scrollTimer: number | undefined
+    function onScroll() {
+      track()
+      if (!mobile.matches) return
+      if (scrollTimer === undefined)
+        document.documentElement.classList.add('is-scrolling')
+      clearTimeout(scrollTimer)
+      scrollTimer = window.setTimeout(() => {
+        document.documentElement.classList.remove('is-scrolling')
+        scrollTimer = undefined
+      }, 140)
+    }
     // Measure on layout changes only. Scroll frames just update progress.
     function measure() {
       height = window.innerHeight
@@ -155,10 +169,9 @@ function App() {
               0,
               (y - stops[current]) / (stops[current + 1] - stops[current]),
             )
-      route.current?.style.setProperty(
-        '--route-progress',
-        String(current + fraction),
-      )
+      // Each mobile segment is at most 51 CSS pixels tall.
+      const progress = mobile.matches ? Math.round(fraction * 51) / 51 : fraction
+      route.current?.style.setProperty('--route-progress', String(current + progress))
       if (current !== currentIndex) {
         currentIndex = current
         setActive(ids[current])
@@ -167,11 +180,13 @@ function App() {
     const observer = new ResizeObserver(measure)
     sections.forEach((section) => observer.observe(section))
     measure()
-    window.addEventListener('scroll', track, { passive: true })
+    window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', measure)
     return () => {
       observer.disconnect()
-      window.removeEventListener('scroll', track)
+      window.removeEventListener('scroll', onScroll)
+      clearTimeout(scrollTimer)
+      document.documentElement.classList.remove('is-scrolling')
       window.removeEventListener('resize', measure)
     }
   }, [])
