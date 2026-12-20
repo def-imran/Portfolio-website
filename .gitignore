@@ -3,5 +3,6 @@ dist/
 *.local
 *.log
 public/*.pdf
+!public/Imran-El-Ouafi-CV.pdf
 src/land.json
 .test-output/

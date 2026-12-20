@@ -1,0 +1,200 @@
+section#contact {
+  overflow: clip;
+  text-align: center;
+  padding: clamp(42px, 5vw, 86px) 0 clamp(80px, 8vw, 130px);
+  background:
+    radial-gradient(ellipse at 50% 32%, #0b347977, transparent 58%),
+    linear-gradient(180deg, #050c1b, #080f1f);
+}
+.signal-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(150px, 15vw, 250px);
+  margin: 0 auto 8px;
+  background: radial-gradient(closest-side, #095cff35, transparent 84%);
+}
+.signal-lines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.signal-packet {
+  filter: drop-shadow(0 0 5px #24caff);
+}
+.paper-plane {
+  position: relative;
+  width: clamp(94px, 9vw, 140px);
+  filter: drop-shadow(0 0 24px #186affaa);
+  transform: translateY(-13%);
+}
+#contact h2 {
+  text-wrap: balance;
+}
+#contact p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 15px;
+  margin-top: 18px;
+}
+#contact p svg {
+  color: #58baff;
+  flex: none;
+}
+.contact-options {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 38px auto;
+}
+.contact-link {
+  display: flex;
+  position: relative;
+  align-items: center;
+  text-align: left;
+  min-width: 0;
+  border: 1px solid #26426b;
+  background: linear-gradient(130deg, #0d2243cf, #08142bd4);
+  border-radius: 17px;
+  padding: 0 12px 0 24px;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+.contact-link:hover,
+.contact-link:focus-within {
+  border-color: #4f9cff;
+  box-shadow: 0 8px 40px #0066ff20;
+}
+.contact-link a {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 16px;
+  flex: 1;
+  padding: 20px 0;
+  font-weight: 550;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+.contact-link a:hover {
+  color: #83ccff;
+}
+.contact-link a svg {
+  flex: none;
+  color: #61bcff;
+}
+.contact-link a span {
+  overflow-wrap: anywhere;
+}
+.contact-link small {
+  display: block;
+  color: #95adcf;
+  margin-bottom: 5px;
+  font: 500 11px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.contact-link button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  margin-left: 26px;
+  border-radius: 10px;
+  color: #a0b7d9;
+}
+.contact-link button:hover {
+  background: #12336a;
+  color: #a6e6ff;
+}
+.contact-status:not(:empty) {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  right: 0;
+  padding: 6px 12px;
+  background: #102954;
+  border: 1px solid #215eaf;
+  color: #aeeaff;
+  border-radius: 8px;
+  font-size: 13px;
+}
+#contact .btn {
+  padding: 0 26px;
+  background: #145bf2;
+  border-color: #3484ff;
+  box-shadow: 0 6px 26px #105dff3d;
+}
+#contact .btn:hover {
+  background: #196aff;
+  box-shadow: 0 8px 34px #1362ed70;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .signal-packet {
+    animation: contact-pulse 4.5s linear infinite;
+  }
+  .paper-plane {
+    animation: paper-flight 4.2s ease-in-out infinite alternate;
+  }
+  #contact[data-static='true'] :is(.paper-plane, .signal-packet) {
+    animation-play-state: paused;
+  }
+}
+@keyframes contact-pulse {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes paper-flight {
+  from {
+    transform: translate(-3%, -8%) rotate(-3deg);
+  }
+  to {
+    transform: translate(4%, -22%) rotate(2deg);
+  }
+}
+@media (max-width: 820px) {
+  .contact-options {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 410px;
+    gap: 14px;
+  }
+  .contact-link {
+    padding: 0 8px 0 16px;
+  }
+  .contact-link button {
+    margin-left: 6px;
+  }
+  .contact-link a {
+    font-size: clamp(14px, 3.8vw, 17px);
+    gap: 10px;
+    padding-block: 17px;
+  }
+  .contact-link a svg {
+    width: 19px;
+  }
+  .signal-art {
+    width: 142%;
+    margin-left: -21%;
+  }
+  #contact p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 365px) {
+  .contact-link {
+    padding-left: 12px;
+  }
+  .contact-link a {
+    font-size: 13px;
+  }
+  #contact p {
+    font-size: 12px;
+    gap: 4px;
+  }
+}

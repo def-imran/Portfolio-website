@@ -20,6 +20,7 @@ import profile from './profile.json'
 import { Globe } from './Globe'
 import { Portrait } from './Portrait'
 import './styles.css'
+import { Contact } from './Contact'
 import { Projects } from './Projects'
 import { About } from './About'
 import { Experience } from './Experience'
@@ -39,7 +40,6 @@ const copy = {
     language: 'Language',
     pause: 'Pause animation',
     play: 'Play animation',
-    contact: 'Contact',
     location: 'Amsterdam, Netherlands',
     skip: 'Skip to content',
   },
@@ -55,7 +55,6 @@ const copy = {
     language: 'Taal',
     pause: 'Animatie pauzeren',
     play: 'Animatie afspelen',
-    contact: 'Contact',
     location: 'Amsterdam, Nederland',
     skip: 'Naar inhoud',
   },
@@ -85,7 +84,9 @@ function App() {
     // React mounts the sections after the browser first looks for the URL fragment.
     const initialSection = location.hash.slice(1)
     if (ids.includes(initialSection) && window.scrollY === 0) {
-      document.getElementById(initialSection)?.scrollIntoView({ behavior: 'instant' })
+      document
+        .getElementById(initialSection)
+        ?.scrollIntoView({ behavior: 'instant' })
     }
     const sections = ids.map((id) => document.getElementById(id)!)
     const home = sections[0]
@@ -142,11 +143,7 @@ function App() {
   }, [menu])
 
   const cv = (
-    <a
-      className="btn secondary"
-      href={'/Imran-El-Ouafi-CV-' + language + '.pdf'}
-      download
-    >
+    <a className="btn secondary" href="/Imran-El-Ouafi-CV.pdf" download>
       <Download size={18} />
       {t.cv}
     </a>
@@ -275,15 +272,12 @@ function App() {
         />
         <Projects language={language} title={t.nav[3]} />
         <Education language={language} title={t.nav[4]} paused={stopped} />
-        <section id="contact" className="text-center">
-          <div className="wrap">
-            <h2>{t.contact}</h2>
-            <p>
-              {profile.name} · {t.location}
-            </p>
-            {cv}
-          </div>
-        </section>
+        <Contact
+          language={language}
+          location={t.location}
+          cv={cv}
+          paused={stopped}
+        />
       </main>
       <footer>
         <div className="wrap flex items-center justify-between">

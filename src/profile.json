@@ -1,5 +1,9 @@
 {
   "name": "Imran El Ouafi",
+  "contact": {
+    "email": "imranos1804@gmail.com",
+    "phone": "+31 6 1478 3987"
+  },
   "role": "DevOps Engineer",
   "intro": {
     "en": "I’m an HBO-ICT student in Amsterdam, exploring cloud infrastructure, automation and security on my path to DevSecOps.",

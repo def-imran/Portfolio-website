@@ -11,7 +11,6 @@ Tests require local Chrome and port 4198. Screenshots are saved in .test-output.
 
 ## Content
 
-Edit src/profile.json for shared profile data and bilingual project descriptions.
-Restart the development server after editing to regenerate the two CV drafts.
-Review both PDFs before publishing. Replace the generator with approved files when available.
-The contact section currently omits external links. The cloud diagram is illustrative.
+Edit src/profile.json for personal and contact information, and src/projectData.ts for the slideshow.
+Both language versions link to public/Imran-El-Ouafi-CV.pdf. Use only a copy approved for public download.
+Keep original CVs and personal documents outside the project folder.

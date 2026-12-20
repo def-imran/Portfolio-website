@@ -72,7 +72,7 @@ try {
         page.waitForEvent('download'),
         page.click('.intro [download]'),
       ])
-      assert(download.suggestedFilename().endsWith(lang + '.pdf'))
+      assert.equal(download.suggestedFilename(), 'Imran-El-Ouafi-CV.pdf')
       assert.equal(await download.failure(), null)
     }
     await page.click('.play')
@@ -214,6 +214,17 @@ try {
         () => document.documentElement.scrollWidth === innerWidth,
       ),
     )
+    const contact = page.locator('#contact')
+    await contact.evaluate((el) => el.scrollIntoView({ behavior: 'instant' }))
+    assert.equal(await contact.locator('a[href^="mailto:"]').count(), 1)
+    assert.equal(await contact.locator('a[href^="tel:"]').count(), 1)
+    const [cv] = await Promise.all([
+      page.waitForEvent('download'),
+      contact.locator('a[download]').click(),
+    ])
+    assert.equal(cv.suggestedFilename(), 'Imran-El-Ouafi-CV.pdf')
+    assert.equal(await cv.failure(), null)
+    await contact.screenshot({ path: '.test-output/contact' + width + '.png' })
     await page.click('footer a')
     await page.waitForTimeout(1250)
     assert.equal(
